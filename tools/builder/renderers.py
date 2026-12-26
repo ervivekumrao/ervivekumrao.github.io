@@ -413,10 +413,42 @@ class Site:
 }})();
 </script>"""
 
+        og_image = icon_href
+        if project_info and project_info.get("icon_url"):
+            og_image = project_info["icon_url"]
+
+        if project_info:
+            json_ld = f"""<script type="application/ld+json">
+{{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "{project_info['title']}",
+  "operatingSystem": "Android",
+  "applicationCategory": "DeveloperApplication",
+  "description": "{esc(desc or s.get('tagline'))}"
+}}
+</script>"""
+        else:
+            json_ld = f"""<script type="application/ld+json">
+{{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "{esc(s.get('name', 'Vivek Umrao'))}",
+  "jobTitle": "System Architect",
+  "url": "https://ervivekumrao.github.io",
+  "sameAs": ["https://github.com/ervivekumrao", "https://www.linkedin.com/in/ervivekumrao/"]
+}}
+</script>"""
+
         return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>(function(){{var t;try{{t=localStorage.getItem("theme");}}catch(e){{}}if(!t){{t="dark";}}document.documentElement.setAttribute("data-theme",t);}})();</script>
 <title>{esc(title)} &bull; {esc(s.get('name'))}</title><meta name="description" content="{esc(desc or s.get('tagline'))}">
+<meta property="og:title" content="{esc(title)} &bull; {esc(s.get('name'))}">
+<meta property="og:description" content="{esc(desc or s.get('tagline'))}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="{og_image}">
+{json_ld}
 <link rel="icon" type="{icon_type}" href="{icon_href}">
 <link rel="apple-touch-icon" href="{icon_href}">
 <link rel="stylesheet" href="{self.url('style.css')}"></head><body>

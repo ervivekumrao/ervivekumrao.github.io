@@ -1772,3 +1772,32 @@ footer.site-footer {
     display: none;
   }
 }
+
+/* Executive Page Beautification & Smooth Transitions */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-box, .card, .exp-card, .comp-card, .proj-hero-card, .proj-section, .doc-card {
+  animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Enhanced Focus & Selection */
+::selection {
+  background: var(--acc);
+  color: #ffffff;
+}
+
+/* Subtle Glassmorphism Card Glows */
+.card:hover, .comp-card:hover, .exp-card:hover {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+

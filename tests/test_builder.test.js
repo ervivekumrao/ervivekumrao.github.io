@@ -46,6 +46,9 @@ try {
   assert.ok(indexContent.includes('Vivek Umrao'), 'Missing profile name in index.html');
   assert.ok(indexContent.includes('Child Safe'), 'Missing project title in index.html');
   assert.ok(indexContent.includes('⚡ Microservices &amp; AI') || indexContent.includes('⚡ Microservices & AI'), 'Missing category badge');
+  assert.ok(indexContent.includes('property="og:image"'), 'Missing Open Graph image meta tag in index.html');
+  assert.ok(indexContent.includes('application/ld+json'), 'Missing JSON-LD structured data in index.html');
+  assert.ok(indexContent.includes('"@type": "Person"'), 'Missing Person JSON-LD on home page');
 
   // Test 5: Verify Independent Project Navigation & Active Link Highlighting
   console.log('✔ Test 5: Standalone Project Navigation Verification');
@@ -54,6 +57,8 @@ try {
   const childsafeIndex = fs.readFileSync(path.join(tempDist, 'childsafe', 'index.html'), 'utf8');
   assert.ok(childsafeIndex.includes('project-header'), 'Child Safe page should use independent project header');
   assert.ok(childsafeIndex.includes('class="project-nav-link nav-active"'), 'Overview link should be nav-active on overview page');
+  assert.ok(childsafeIndex.includes('property="og:image"'), 'Missing Open Graph image meta tag in project page');
+  assert.ok(childsafeIndex.includes('"@type": "SoftwareApplication"'), 'Missing SoftwareApplication JSON-LD on project page');
 
   // Privacy Policy page (Child Safe Privacy)
   const childsafePrivacy = fs.readFileSync(path.join(tempDist, 'childsafe', 'privacy', 'index.html'), 'utf8');

@@ -517,10 +517,41 @@ function page(cfg, title, body, desc = '', iconUrl = '', projectInfo = null) {
 })();
 </script>`;
 
+  const ogImage = iconHref;
+  let jsonLd = '';
+  if (projectInfo) {
+    jsonLd = `<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "${projectInfo.title}",
+  "operatingSystem": "Android",
+  "applicationCategory": "DeveloperApplication",
+  "description": "${esc(desc || cfg.tagline)}"
+}
+</script>`;
+  } else {
+    jsonLd = `<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "${esc(cfg.name || 'Vivek Umrao')}",
+  "jobTitle": "System Architect",
+  "url": "https://ervivekumrao.github.io",
+  "sameAs": ["https://github.com/ervivekumrao", "https://www.linkedin.com/in/ervivekumrao/"]
+}
+</script>`;
+  }
+
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>(function(){var t;try{t=localStorage.getItem("theme");}catch(e){}if(!t){t="dark";}document.documentElement.setAttribute("data-theme",t);})();</script>
 <title>${esc(title)} &bull; ${esc(cfg.name)}</title><meta name="description" content="${esc(desc || cfg.tagline)}">
+<meta property="og:title" content="${esc(title)} &bull; ${esc(cfg.name)}">
+<meta property="og:description" content="${esc(desc || cfg.tagline)}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="${ogImage}">
+${jsonLd}
 <link rel="icon" type="${iconType}" href="${iconHref}">
 <link rel="apple-touch-icon" href="${iconHref}">
 <link rel="stylesheet" href="/style.css"></head><body>

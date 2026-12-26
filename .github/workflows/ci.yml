@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Validate catalog
+        run: python tools/validate_catalog.py
+
+      - name: Run test suite
+        run: pytest tests/
+
+      - name: Build site (test fixture)
+        run: python tools/build_site.py --out dist --fixture tools/fixtures/manifests.sample.json
+
+      - name: Check links
+        run: python tools/check_links.py dist
