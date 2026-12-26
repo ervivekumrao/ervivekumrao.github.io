@@ -1773,31 +1773,29 @@ footer.site-footer {
   }
 }
 
-/* Executive Page Beautification & Smooth Transitions */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* ===== 2026 refresh: override layer. Delete this block to restore the previous look. ===== */
+h1,h2,h3,.stat-value{font-family:"Bricolage Grotesque",Inter,system-ui,sans-serif;text-wrap:balance}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.skip-link{position:absolute;left:-9999px}.skip-link:focus{left:1rem;top:1rem;z-index:999;background:var(--card);padding:.5rem 1rem;border-radius:8px}
+header.site-header{background:color-mix(in srgb,var(--card) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hero-box,.hero-box:hover{background:transparent!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0;box-shadow:none!important;transform:none;padding:3rem 0 2rem}
+.hero-box .hero-headline{font-size:clamp(2.4rem,7vw,4.5rem);line-height:1.02;letter-spacing:-.035em}
+.hero-box .hero-avatar{width:clamp(160px,22vw,240px);height:clamp(190px,26vw,290px);border-radius:999px 999px 24px 24px;object-fit:cover}
+.hero-box .stat-item{background:transparent;border:0;border-left:2px solid var(--acc);border-radius:0;padding:.25rem 1rem}
+#experience .exp-card,#experience .exp-card:hover{background:transparent!important;border:0;border-left:2px solid var(--line);border-radius:0;box-shadow:none;transform:none;padding:.25rem 0 .5rem 1.5rem}
+#experience .exp-card::before{content:"";position:absolute;left:-7px;top:.7rem;width:12px;height:12px;border-radius:50%;background:var(--acc)}
+.proj-hero-card:hover,.proj-section:hover,details:hover{transform:none;box-shadow:var(--card-shadow)!important;border-color:var(--card-border)!important}
+.proj-hero-card{border-radius:28px;background-image:linear-gradient(160deg,color-mix(in srgb,var(--brand,var(--acc)) 16%,transparent),transparent 55%)}
+.proj-section,.card,.comp-card{border-radius:var(--radius,18px)}
+.btn{border-radius:999px;color:var(--on-acc,#fff)!important}
+.btn.alt{color:var(--acc)!important}
+@media(max-width:640px){.hero-box{text-align:left}.proj-hero-card,.proj-section{padding:1.25rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+/* Phones: section nav gets its own row instead of being squeezed */
+@media(max-width:640px){
+header.site-header .header-inner{flex-wrap:wrap;row-gap:.5rem}
+header.site-header .header-left{display:contents}
+header.site-header .header-right{margin-left:auto;order:1}
+header.site-header .project-nav,header.site-header .portfolio-nav{order:2;width:100%;max-width:100%;overflow-x:auto}
+section[id],div[id]{scroll-margin-top:130px}
 }
-
-.hero-box, .card, .exp-card, .comp-card, .proj-hero-card, .proj-section, .doc-card {
-  animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-/* Enhanced Focus & Selection */
-::selection {
-  background: var(--acc);
-  color: #ffffff;
-}
-
-/* Subtle Glassmorphism Card Glows */
-.card:hover, .comp-card:hover, .exp-card:hover {
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
-
