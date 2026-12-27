@@ -135,9 +135,14 @@ class Site:
                 action_href = f"{base_proj}#quickstart" if curr_sub != "overview" else "#quickstart"
 
             action_label = "Releases" if kind == "app" else ("Setup" if kind == "library" else "Quickstart")
+            action_sec = "download" if kind == "app" else ("installation" if kind == "library" else "quickstart")
 
-            ver_badge_html = f"<span class='app-badge-ver'>{esc(ver_str)}</span>" if ver_str else ""
-            shots_nav_html = f"<a href='{showcase_href}' class='project-nav-link'>Showcase</a>" if has_shots else ""
+            ds_overview = ' data-section="overview"' if curr_sub == "overview" else ""
+            ds_details = ' data-section="details"' if curr_sub == "overview" else ""
+            ds_showcase = ' data-section="showcase"' if curr_sub == "overview" else ""
+            ds_action = f' data-section="{action_sec}"' if curr_sub == "overview" else ""
+
+            shots_nav_html = f"<a href='{showcase_href}' class='project-nav-link'{ds_showcase}>Showcase</a>" if has_shots else ""
             priv_nav_html = f"<a href='{self.url(f'{pid}/privacy/')}' class='project-nav-link {'nav-active' if curr_sub == 'privacy' else ''}'>Privacy</a>" if has_priv else ""
             lic_nav_html = f"<a href='{self.url(f'{pid}/license/')}' class='project-nav-link {'nav-active' if curr_sub == 'license' else ''}'>License</a>" if has_lic else ""
 
@@ -148,14 +153,13 @@ class Site:
         <div class="project-header-icon"><img src="{p_icon}" alt="{esc(main_title)} icon"></div>
         <div class="project-header-text">
           <span class="project-header-title">{esc(main_title)}</span>
-          {ver_badge_html}
         </div>
       </a>
       <nav class="project-nav" aria-label="{esc(main_title)} Navigation">
-        <a href="{overview_href}" class="project-nav-link {'nav-active' if curr_sub == 'overview' else ''}">Overview</a>
-        <a href="{details_href}" class="project-nav-link">Details</a>
+        <a href="{overview_href}" class="project-nav-link {'nav-active' if curr_sub == 'overview' else ''}"{ds_overview}>Overview</a>
+        <a href="{details_href}" class="project-nav-link"{ds_details}>Details</a>
         {shots_nav_html}
-        <a href="{action_href}" class="project-nav-link">{action_label}</a>
+        <a href="{action_href}" class="project-nav-link"{ds_action}>{action_label}</a>
         {priv_nav_html}
         {lic_nav_html}
       </nav>
@@ -277,30 +281,49 @@ class Site:
     }});
   }}
 
-  var sections = ["overview", "experience", "competencies", "projects"];
-  var navLinks = document.querySelectorAll(".portfolio-nav .nav-link[data-section]");
-  if(navLinks && navLinks.length){{
-    function updateProgress(){{
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".portfolio-nav .nav-link[data-section], .project-nav .project-nav-link[data-section]"));
+  if(navLinks.length){{
+    var sectionIds = navLinks.map(function(link){{ return link.getAttribute("data-section"); }});
+    function updateActiveNav(){{
       var scrollPos = window.scrollY + 140;
-      var activeIdx = 0;
-      for(var i = 0; i < sections.length; i++){{
-        var el = document.getElementById(sections[i]);
-        if(el && el.offsetTop <= scrollPos){{
-          activeIdx = i;
+      var activeSec = sectionIds[0];
+      var atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 4);
+      var targets = sectionIds.filter(function(id){{ return !!document.getElementById(id); }});
+      if(targets.length){{
+        if(atBottom){{
+          activeSec = targets[targets.length - 1];
+        }} else {{
+          activeSec = targets[0];
+          for(var i = 0; i < targets.length; i++){{
+            var el = document.getElementById(targets[i]);
+            var top = el.getBoundingClientRect().top + window.scrollY;
+            if(top <= scrollPos){{
+              activeSec = targets[i];
+            }}
+          }}
         }}
       }}
       navLinks.forEach(function(link){{
-        var sec = link.getAttribute("data-section");
-        var idx = sections.indexOf(sec);
-        if(idx === activeIdx){{
+        if(link.getAttribute("data-section") === activeSec){{
           link.classList.add("nav-active");
         }} else {{
           link.classList.remove("nav-active");
         }}
       }});
     }}
-    window.addEventListener("scroll", updateProgress, {{passive: true}});
-    updateProgress();
+    window.addEventListener("scroll", updateActiveNav, {{passive: true}});
+    window.addEventListener("resize", updateActiveNav, {{passive: true}});
+    window.addEventListener("hashchange", function(){{ setTimeout(updateActiveNav, 10); }});
+    navLinks.forEach(function(link){{
+      link.addEventListener("click", function(){{
+        var sec = link.getAttribute("data-section");
+        navLinks.forEach(function(l){{
+          if(l.getAttribute("data-section") === sec) l.classList.add("nav-active");
+          else l.classList.remove("nav-active");
+        }});
+      }});
+    }});
+    updateActiveNav();
   }}
 
   // Interactive Project Search & Category Filtering
@@ -665,7 +688,7 @@ def render_project(site: Site, p: dict, versions: list[dict], root: Path):
         links.append(f"<a class='btn alt' href='{site.url(f'{pid}/license/')}'>License Information</a>")
 
     subtitle_html = f"<div class='proj-hero-subtitle'>{esc(sub_title)}</div>" if sub_title else ""
-    version_badge = f"<span class='app-badge-ver'>v{esc(versions[0]['version_name'])}</span>" if versions else ""
+    version_badge = ""
     visibility_badge = "<span class='app-badge-open'>Open Source</span>" if p.get("visibility") == "public" else ""
 
     banner_dark = p.get("banner_dark") or p.get("banner") or p.get("banner_image")
