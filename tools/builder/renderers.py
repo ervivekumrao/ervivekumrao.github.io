@@ -161,8 +161,8 @@ class Site:
       </nav>
     </div>
     <div class="header-right">
-      <a href="https://github.com/ervivekumrao" target="_blank" rel="noopener noreferrer" class="dev-portfolio-badge" title="Developer GitHub Profile">
-        <span class="dev-avatar-sm">VU</span>
+      <a href="{esc(s.get('links', {}).get('GitHub', ''))}" target="_blank" rel="noopener noreferrer" class="dev-portfolio-badge" title="Developer GitHub Profile">
+        <span class="dev-avatar-sm">{esc(s.get('initials', ''))}</span>
         <span class="dev-label">Developer GitHub &nearr;</span>
       </a>
       {theme_toggle_btn}
@@ -189,7 +189,7 @@ class Site:
       {priv_foot}
       {lic_foot}
       {support_foot}
-      <a href="https://github.com/ervivekumrao" target="_blank" rel="noopener noreferrer" class="footer-dev-link">Built by <strong>Vivek Umrao</strong> &nearr;</a>
+      <a href="{esc(s.get('links', {}).get('GitHub', ''))}" target="_blank" rel="noopener noreferrer" class="footer-dev-link">Built by <strong>{esc(s.get('name', ''))}</strong> &nearr;</a>
       <a href="#" onclick="window.scrollTo({{top: 0, behavior: 'smooth'}}); return false;" class="back-to-top">&uarr; Back to Top</a>
     </div>
   </div>
@@ -200,10 +200,10 @@ class Site:
   <div class="header-inner">
     <div class="header-left">
       <a href="{self.url('')}" class="portfolio-brand">
-        <span class="brand-avatar">VU</span>
+        <span class="brand-avatar">{esc(s.get('initials', ''))}</span>
         <div class="brand-info">
-          <span class="brand-name">{esc(s.get('name', 'Vivek Umrao'))}</span>
-          <span class="brand-role">System Architect</span>
+          <span class="brand-name">{esc(s.get('name', ''))}</span>
+          <span class="brand-role">{esc(s.get('job_title', ''))}</span>
         </div>
       </a>
       <nav class="portfolio-nav" aria-label="Portfolio Navigation">
@@ -222,16 +222,14 @@ class Site:
             footer_html = f"""<footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-brand">
-      <span class="brand-avatar-sm">VU</span>
+      <span class="brand-avatar-sm">{esc(s.get('initials', ''))}</span>
       <div>
-        <strong>{esc(s.get('name', 'Vivek Umrao'))}</strong> &bull; System Architect
-        <div class="footer-tagline">JVM Internals &bull; Mobile Security Frameworks &bull; Enterprise Scale</div>
+        <strong>{esc(s.get('name', ''))}</strong> &bull; {esc(s.get('job_title', ''))}
+        <div class="footer-tagline">{esc(s.get('footer_tagline', ''))}</div>
       </div>
     </div>
     <div class="footer-links">
-      <a href="https://github.com/ervivekumrao" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://www.linkedin.com/in/ervivekumrao/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="mailto:vivekumraomain@gmail.com">Email</a>
+      {''.join(f'<a href="{esc(url)}"{" target=\"_blank\" rel=\"noopener noreferrer\"" if url.startswith("http") else ""}>{esc(label)}</a>' for label, url in s.get('links', {}).items())}
       <a href="#" onclick="window.scrollTo({{top: 0, behavior: 'smooth'}}); return false;" class="back-to-top">&uarr; Back to Top</a>
     </div>
   </div>
@@ -362,11 +360,15 @@ class Site:
   if(shots && shots.length){{
     var modal = document.createElement("div");
     modal.className = "lightbox-modal";
-    modal.innerHTML = '<button class="lightbox-close" aria-label="Close modal">&times;</button><img class="lightbox-content" src="" alt="Screenshot preview">';
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-label", "Screenshot preview");
+    modal.innerHTML = '<button class="lightbox-close" type="button" aria-label="Close modal">&times;</button><img class="lightbox-content" src="" alt="Screenshot preview">';
     document.body.appendChild(modal);
 
     var modalImg = modal.querySelector(".lightbox-content");
     var closeBtn = modal.querySelector(".lightbox-close");
+    var opener = null;
 
     shots.forEach(function(img){{
       function openModal(){{
@@ -384,7 +386,6 @@ class Site:
       }});
     }});
 
-    var opener = null;
     function closeModal(){{
       modal.classList.remove("active");
       if(opener) opener.focus();
@@ -395,7 +396,25 @@ class Site:
       if(e.target === modal || e.target === closeBtn) closeModal();
     }});
     document.addEventListener("keydown", function(e){{
-      if(e.key === "Escape" && modal.classList.contains("active")) closeModal();
+      if(!modal.classList.contains("active")) return;
+      if(e.key === "Escape"){{
+        closeModal();
+      }} else if(e.key === "Tab"){{
+        var focusables = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+        if(!focusables.length) return;
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if(e.shiftKey && document.activeElement === first){{
+          e.preventDefault();
+          last.focus();
+        }} else if(!e.shiftKey && document.activeElement === last){{
+          e.preventDefault();
+          first.focus();
+        }} else if(!modal.contains(document.activeElement)){{
+          e.preventDefault();
+          first.focus();
+        }}
+      }}
     }});
   }}
 
@@ -481,7 +500,7 @@ class Site:
                 data["operatingSystem"] = "Android"
         else:
             links = s.get("links", {})
-            data = {"@type": "Person", "name": s.get("name", ""), "jobTitle": "System Architect", "url": site_url,
+            data = {"@type": "Person", "name": s.get("name", ""), "jobTitle": s.get("job_title", ""), "url": site_url,
                     "sameAs": [links[k] for k in ("GitHub", "LinkedIn") if k in links]}
         structured = json_ld(data)
 
