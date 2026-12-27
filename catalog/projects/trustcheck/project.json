@@ -36,5 +36,6 @@
   },
   "screenshots": [
     "feature_graphic.png"
-  ]
+  ],
+  "application_category": "SecurityApplication"
 }

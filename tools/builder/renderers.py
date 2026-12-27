@@ -498,6 +498,9 @@ class Site:
                     "name": project_info["title"], "description": summary}
             if kind == "app":
                 data["operatingSystem"] = "Android"
+                if project_info.get("application_category"):
+                    data["applicationCategory"] = project_info["application_category"]
+                data["offers"] = {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
         else:
             links = s.get("links", {})
             data = {"@type": "Person", "name": s.get("name", ""), "jobTitle": s.get("job_title", ""), "url": site_url,
@@ -795,6 +798,7 @@ def render_project(site: Site, p: dict, versions: list[dict], root: Path):
         "tagline": p.get("tagline", ""),
         "cat_badge": cat_badge,
         "theme": p.get("theme"),
+        "application_category": p.get("application_category", ""),
         "og_image": next((site.url(f"{pid}/assets/{n}") for n in ("feature_graphic.png", "icon.png")
                           if (root / "assets" / n).exists()), None),
         "current_subpage": "overview"
