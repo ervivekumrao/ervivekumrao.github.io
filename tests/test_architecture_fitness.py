@@ -19,12 +19,10 @@ class TestArchitectureFitness(unittest.TestCase):
     def test_no_hardcoded_project_ids_in_renderers_and_utils(self):
         renderers_code = (ROOT / "tools" / "builder" / "renderers.py").read_text(encoding="utf-8")
         utils_code = (ROOT / "tools" / "builder" / "utils.py").read_text(encoding="utf-8")
-        js_code = (ROOT / "tools" / "build_site.js").read_text(encoding="utf-8")
 
         pattern = r'pid\s*===\s*["\'](agenticinventory|spindb|jitforge|tomcatvault)["\']|pid\s*==\s*["\'](agenticinventory|spindb|jitforge|tomcatvault)["\']'
         self.assertIsNone(re.search(pattern, renderers_code), "Found hardcoded project IDs in renderers.py")
         self.assertIsNone(re.search(pattern, utils_code), "Found hardcoded project IDs in utils.py")
-        self.assertIsNone(re.search(pattern, js_code), "Found hardcoded project IDs in build_site.js")
 
     def test_no_embedded_resume_html_in_cli(self):
         cli_code = (ROOT / "tools" / "build_site.py").read_text(encoding="utf-8")

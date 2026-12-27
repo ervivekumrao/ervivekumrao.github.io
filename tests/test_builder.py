@@ -135,7 +135,7 @@ class TestSiteRendering(unittest.TestCase):
         shutil.rmtree(self.temp_dir, ignore_errors=True)
 
     def test_site_write_and_page(self):
-        page_html = self.site.page("Test Page", "<h1>Content</h1>", show_home_brand=True)
+        page_html = self.site.page("Test Page", "<h1>Content</h1>")
         self.site.write("test.html", page_html)
         target_file = self.temp_dir / "test.html"
         self.assertTrue(target_file.exists())
@@ -160,6 +160,30 @@ class TestSiteRendering(unittest.TestCase):
     def test_http_json_bearer_security(self):
         with self.assertRaises(ValueError):
             http_json("https://malicious-site.com/data", token="secret_token")
+
+    def test_built_pages_navigation_emails_and_theme(self):
+        fixture = ROOT / "tools" / "fixtures" / "manifests.sample.json"
+        out = self.temp_dir / "dist"
+        with patch("sys.argv", ["build_site.py", "--out", str(out), "--fixture", str(fixture)]):
+            self.assertEqual(build_site_main(), 0)
+
+        def read(rel):
+            return (out / rel).read_text(encoding="utf-8")
+
+        home, app = read("index.html"), read("childsafe/index.html")
+        self.assertIn("Microservices &amp; AI", home)
+        self.assertIn('class="project-nav-link nav-active"', app)
+        self.assertIn("class='project-nav-link nav-active'", read("childsafe/privacy/index.html"))
+        self.assertIn("mailto:vivekumraomain@gmail.com", home)
+        self.assertNotIn("manuscriptcode@gmail.com", home)
+        self.assertIn("mailto:manuscriptcode@gmail.com", app)
+        self.assertNotIn("App Support", read("spindb/index.html"))
+        self.assertIn('matches?"dark":"light"', home)
+        self.assertIn('href="https://ervivekumrao.github.io/childsafe/"', app)
+        ld = app.split('<script type="application/ld+json">')[1].split("</script>")[0]
+        self.assertEqual(json.loads(ld)["operatingSystem"], "Android")
+        self.assertNotIn("operatingSystem", read("jitforge/index.html").split("ld+json")[1].split("</script>")[0])
+        self.assertNotIn("fonts.googleapis", read("style.css"))
 
     def test_full_build_site_e2e(self):
         fixture_path = ROOT / "tools" / "fixtures" / "manifests.sample.json"

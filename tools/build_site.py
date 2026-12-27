@@ -24,7 +24,6 @@ CATALOG = ROOT / "catalog"
 
 from tools.builder.utils import esc, get_project_titles, get_project_category_badge
 from tools.builder.github_api import fetch_manifests
-from tools.builder.styles import CSS
 from tools.builder.renderers import Site, render_project, render_profile_sections
 
 
@@ -39,7 +38,6 @@ def main() -> int:
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True)
     site = Site(out, cfg)
-    site.write("style.css", CSS)
     if (ROOT / "static").is_dir():
         shutil.copytree(ROOT / "static", out, dirs_exist_ok=True)
 
@@ -111,7 +109,7 @@ def main() -> int:
 
         footer_right = []
         if p.get("visibility") == "public" and p.get("repo"):
-            footer_right.append(f"<a href='https://github.com/{esc(p['repo'])}' target='_blank' class='btn-source'>GitHub &nearr;</a>")
+            footer_right.append(f"<a href='https://github.com/{esc(p['repo'])}' target='_blank' class='btn-source' rel='noopener noreferrer'>GitHub &nearr;</a>")
         footer_right.append(f"<a href='{proj_url}' class='btn-details'>Explore Product &rarr;</a>")
 
         subtitle_html = f"<div class='app-subtitle'>{esc(sub_title)}</div>" if sub_title else ""
@@ -159,11 +157,11 @@ def main() -> int:
         "    <span class='search-icon'>🔍</span>"
         "    <input type='text' id='project-search' class='search-input' placeholder='Search projects by name, keyword, or tech tag...' aria-label='Search projects'>"
         "  </div>"
-        "  <div class='filter-tabs' role='tablist' aria-label='Filter Projects'>"
-        "    <button class='filter-tab active' data-filter='all' type='button'>All Projects</button>"
-        "    <button class='filter-tab' data-filter='app' type='button'>📱 Android Apps</button>"
-        "    <button class='filter-tab' data-filter='library' type='button'>📦 Libraries &amp; SDKs</button>"
-        "    <button class='filter-tab' data-filter='other' type='button'>⚙️ Systems &amp; Tools</button>"
+        "  <div class='filter-tabs' role='group' aria-label='Filter Projects'>"
+        "    <button class='filter-tab active' data-filter='all' type='button' aria-pressed='true'>All Projects</button>"
+        "    <button class='filter-tab' data-filter='app' type='button' aria-pressed='false'>📱 Android Apps</button>"
+        "    <button class='filter-tab' data-filter='library' type='button' aria-pressed='false'>📦 Libraries &amp; SDKs</button>"
+        "    <button class='filter-tab' data-filter='other' type='button' aria-pressed='false'>⚙️ Systems &amp; Tools</button>"
         "  </div>"
         "</div>"
     )
@@ -177,7 +175,21 @@ def main() -> int:
             )
     body += "</section>"
 
-    site.write("index.html", site.page(cfg.get("name", "Home"), body, cfg.get("tagline", ""), show_home_brand=True))
+    site.write("index.html", site.page(cfg.get("name", "Home"), body, cfg.get("tagline", ""), path=""))
+
+    not_found = ("<div class='proj-hero-card'><h1>Page not found</h1>"
+                 f"<p>This address does not exist. <a href='{site.url('')}'>Go to the home page</a>.</p></div>")
+    site.write("404.html", site.page("Page not found", not_found))
+    site_url = cfg.get("site_url", "").rstrip("/")
+    if site_url:
+        paths = [""]
+        for p, root in projects:
+            paths.append(f"{p['id']}/")
+            paths += [f"{p['id']}/{n}/" for n in ("privacy", "license") if (root / f"{n}.md").exists()]
+        locs = "".join(f"<url><loc>{esc(site_url + site.url(x))}</loc></url>" for x in paths)
+        site.write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{locs}</urlset>')
+        site.write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {site_url}{site.url('sitemap.xml')}\n")
+
 
     site.write("api/catalog.json", json.dumps({
         "projects": [p for p, _ in projects],

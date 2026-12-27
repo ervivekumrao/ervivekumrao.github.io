@@ -27,8 +27,14 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Validate catalog
+        run: python tools/validate_catalog.py
+
       - name: Run test suite
         run: pytest tests/
 
       - name: Build site (test fixture)
         run: python tools/build_site.py --out dist --fixture tools/fixtures/manifests.sample.json
+
+      - name: Check links
+        run: python tools/check_links.py dist

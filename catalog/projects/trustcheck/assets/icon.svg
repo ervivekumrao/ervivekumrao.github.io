@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 108 108">
+  <defs>
+    <linearGradient id="lightBg" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#EEF2FF"/>
+    </linearGradient>
+    <linearGradient id="darkBg" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <linearGradient id="shieldOuter" x1="29" y1="23" x2="79" y2="83" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7C6CFF"/>
+      <stop offset="1" stop-color="#3B22C9"/>
+    </linearGradient>
+    <linearGradient id="shieldInner" x1="54" y1="23" x2="79" y2="83" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4B36E0"/>
+      <stop offset="1" stop-color="#1E0F86"/>
+    </linearGradient>
+    <linearGradient id="lensGrad" x1="46" y1="42" x2="62" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22E0C3"/>
+      <stop offset="1" stop-color="#0A8F9E"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1E1B4B" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+  <style>
+    .bg { fill: url(#lightBg); }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: url(#darkBg); }
+    }
+  </style>
+  <rect class="bg" width="108" height="108" rx="28" ry="28" />
+  <g filter="url(#shadow)">
+    <path fill="url(#shieldOuter)" d="M54,22 C58,22 73,26.5 77,29 C79.5,30.5 80,33 80,36 V52 C80,69 67,79 57,83 C55,84 53,84 51,83 C41,79 28,69 28,52 V36 C28,33 28.5,30.5 31,29 C35,26.5 50,22 54,22 Z"/>
+    <path fill="url(#shieldInner)" d="M54,22 C58,22 73,26.5 77,29 C79.5,30.5 80,33 80,36 V52 C80,69 67,79 57,83 C56,83.5 55,83.75 54,83.75 Z"/>
+    <path fill="#FFFFFF" d="M38,50 a16,16 0 1,0 32,0 a16,16 0 1,0 -32,0 Z"/>
+    <path fill="url(#lensGrad)" d="M45,50 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0 Z"/>
+    <path fill="#FFFFFF" d="M54.2,46.5 a2.5,2.5 0 1,0 5,0 a2.5,2.5 0 1,0 -5,0 Z"/>
+  </g>
+</svg>

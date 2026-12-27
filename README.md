@@ -1,6 +1,6 @@
 # Vivek Umrao — Portfolio & Android App Catalog
 
-Official source repository for [ervivekumrao.github.io](https://ervivekumrao.github.io/), housing a recruiter-facing professional portfolio alongside structured, zero-third-party-request product and app pages with DPM provisioning and APK distribution metadata.
+Official source repository for [ervivekumrao.github.io](https://ervivekumrao.github.io/), housing a recruiter-facing professional portfolio alongside structured, product and app pages with DPM provisioning and APK distribution metadata.
 
 ---
 
@@ -8,8 +8,8 @@ Official source repository for [ervivekumrao.github.io](https://ervivekumrao.git
 
 - **`catalog/`**: Source of truth content containing structured JSON definitions (`site.json`, `profile.json`, `experience.json`, and project folders under `catalog/projects/`).
 - **`tools/`**: Python-based static site builder (`tools/build_site.py`) and shared builder modules.
-- **`tools/builder/`**: Modular HTML renderers, GitHub API integration, and style injection layers.
-- **`static/`**: Unified CSS design system (`static/style.css`) with support for adaptive light/dark mode and zero external font requests.
+- **`tools/builder/`**: Modular HTML renderers, GitHub API integration layers.
+- **`static/`**: Unified CSS design system (`static/style.css`) with device-based light/dark mode and self-hosted fonts.
 - **`.github/workflows/`**: Automated CI (`ci.yml`), site deployment (`site.yml`), and reusable Android APK release pipelines (`android-release.yml`).
 
 ---
@@ -38,11 +38,16 @@ Prerequisites: Python 3.12+ and `uv` (recommended).
 Run the test suite and build the site locally before pushing changes:
 
 ```bash
+python tools/validate_catalog.py
+
 # 1. Run pytest architecture & builder tests
 python -m pytest tests
 
 # 2. Build static site into dist/ using sample fixture data
 python tools/build_site.py --out dist --fixture tools/fixtures/manifests.sample.json
+
+# Check internal links
+python tools/check_links.py dist
 
 # 3. Serve locally for review
 python -m http.server -d dist 8000

@@ -1,7 +1,6 @@
 """Utility functions for string formatting, HTML escaping, and markdown processing."""
 from __future__ import annotations
 import html
-import sys
 
 try:
     import markdown as _md

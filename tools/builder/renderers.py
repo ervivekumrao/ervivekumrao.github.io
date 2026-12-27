@@ -2,9 +2,10 @@
 from __future__ import annotations
 import base64
 import json
+import re
 import shutil
 from pathlib import Path
-from typing import List, Optional, Tuple
+from typing import Optional
 
 from tools.builder.utils import esc, human_size, md_to_html, get_project_titles, get_project_category_badge
 
@@ -12,6 +13,42 @@ try:
     import segno
 except ImportError:
     segno = None
+
+
+def _on_color(hex_color: str) -> str:
+    """Black or white text, whichever contrasts better with the given #rrggbb fill."""
+    def lin(c: int) -> float:
+        v = c / 255
+        return v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4
+    red, green, blue = (lin(int(hex_color[i:i + 2], 16)) for i in (1, 3, 5))
+    lum = 0.2126 * red + 0.7152 * green + 0.0722 * blue
+    return "#000000" if (lum + 0.05) / 0.05 >= 1.05 / (lum + 0.05) else "#ffffff"
+
+
+def theme_style(theme: Optional[dict]) -> str:
+    """Per-project colour override from the optional project.json "theme" block."""
+    if not theme:
+        return ""
+    hex_re = re.compile(r"^#[0-9a-fA-F]{6}$")
+    brand = theme.get("brand", "")
+    css = []
+    for mode in ("light", "dark"):
+        acc = theme.get(f"accent_{mode}", "")
+        if not hex_re.match(acc):
+            continue
+        rules = f"--acc:{acc}!important;--acc-hover:{acc}!important;--on-acc:{_on_color(acc)}"
+        if hex_re.match(brand):
+            rules += f";--brand:{brand}"
+        if isinstance(theme.get("radius"), int):
+            rules += f";--radius:{theme['radius']}px"
+        css.append(f'html[data-theme="{mode}"]{{{rules}}}')
+    return f"<style>{''.join(css)}</style>" if css else ""
+
+
+def json_ld(data: dict) -> str:
+    """Structured data tag; json.dumps escapes values, "<" is escaped to keep the tag closed."""
+    body = json.dumps({"@context": "https://schema.org", **data}, ensure_ascii=False).replace("<", "\\u003c")
+    return f'<script type="application/ld+json">{body}</script>'
 
 
 def enrollment_payload(p: dict, m: dict) -> dict:
@@ -43,9 +80,8 @@ class Site:
         body: str,
         desc: str = "",
         icon_url: str = "",
-        breadcrumbs: Optional[list] = None,
-        show_home_brand: bool = False,
-        project_info: Optional[dict] = None
+        project_info: Optional[dict] = None,
+        path: Optional[str] = None
     ) -> str:
         s = self.cfg
         icon_href = icon_url if icon_url else self.url("favicon.svg")
@@ -117,8 +153,8 @@ class Site:
       </a>
       <nav class="project-nav" aria-label="{esc(main_title)} Navigation">
         <a href="{overview_href}" class="project-nav-link {'nav-active' if curr_sub == 'overview' else ''}">Overview</a>
-        {shots_nav_html}
         <a href="{details_href}" class="project-nav-link">Details</a>
+        {shots_nav_html}
         <a href="{action_href}" class="project-nav-link">{action_label}</a>
         {priv_nav_html}
         {lic_nav_html}
@@ -137,6 +173,9 @@ class Site:
             priv_foot = f"<a href='{self.url(f'{pid}/privacy/')}'>Privacy Policy</a>" if has_priv else ""
             lic_foot = f"<a href='{self.url(f'{pid}/license/')}'>License Information</a>" if has_lic else ""
 
+            email = s.get("support_email", "")
+            support_foot = f"<a href='mailto:{esc(email)}'>App Support</a>" if email and kind == "app" else ""
+
             footer_html = f"""<footer class="site-footer project-footer">
   <div class="footer-inner">
     <div class="footer-brand">
@@ -149,6 +188,7 @@ class Site:
     <div class="footer-links">
       {priv_foot}
       {lic_foot}
+      {support_foot}
       <a href="https://github.com/ervivekumrao" target="_blank" rel="noopener noreferrer" class="footer-dev-link">Built by <strong>Vivek Umrao</strong> &nearr;</a>
       <a href="#" onclick="window.scrollTo({{top: 0, behavior: 'smooth'}}); return false;" class="back-to-top">&uarr; Back to Top</a>
     </div>
@@ -234,7 +274,7 @@ class Site:
         hasCustom = !!localStorage.getItem("theme");
       }}catch(err){{}}
       if(!hasCustom){{
-        setTheme(e.matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", e.matches ? "dark" : "light");
       }}
     }});
   }}
@@ -310,8 +350,8 @@ class Site:
   if(filterTabs && filterTabs.length){{
     filterTabs.forEach(function(tab){{
       tab.addEventListener("click", function(){{
-        filterTabs.forEach(function(t){{ t.classList.remove("active"); }});
-        tab.classList.add("active");
+        filterTabs.forEach(function(t){{ t.classList.remove("active"); t.setAttribute("aria-pressed","false"); }});
+        tab.classList.add("active"); tab.setAttribute("aria-pressed","true");
         filterProjects();
       }});
     }});
@@ -329,15 +369,25 @@ class Site:
     var closeBtn = modal.querySelector(".lightbox-close");
 
     shots.forEach(function(img){{
-      img.addEventListener("click", function(){{
+      function openModal(){{
+        opener = img;
         modalImg.src = img.src;
         modalImg.alt = img.alt || "Preview";
         modal.classList.add("active");
+        closeBtn.focus();
+      }}
+      img.tabIndex = 0;
+      img.setAttribute("role", "button");
+      img.addEventListener("click", openModal);
+      img.addEventListener("keydown", function(e){{
+        if(e.key === "Enter" || e.key === " "){{ e.preventDefault(); openModal(); }}
       }});
     }});
 
+    var opener = null;
     function closeModal(){{
       modal.classList.remove("active");
+      if(opener) opener.focus();
     }}
 
     if(closeBtn) closeBtn.addEventListener("click", closeModal);
@@ -413,47 +463,43 @@ class Site:
 }})();
 </script>"""
 
-        og_image = icon_href
-        if project_info and project_info.get("icon_url"):
-            og_image = project_info["icon_url"]
-
+        theme_css = theme_style((project_info or {}).get("theme"))
+        site_url = s.get("site_url", "").rstrip("/")
+        summary = desc or s.get("tagline", "")
+        canonical = site_url + self.url(path) if site_url and path is not None else ""
+        seo = ""
+        if canonical:
+            seo += f'<link rel="canonical" href="{esc(canonical)}"><meta property="og:url" content="{esc(canonical)}">'
+        image = (project_info or {}).get("og_image")
+        if site_url and image:
+            seo += f'<meta property="og:image" content="{esc(site_url + image)}">'
         if project_info:
-            json_ld = f"""<script type="application/ld+json">
-{{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "{project_info['title']}",
-  "operatingSystem": "Android",
-  "applicationCategory": "DeveloperApplication",
-  "description": "{esc(desc or s.get('tagline'))}"
-}}
-</script>"""
+            kind = project_info.get("kind")
+            data = {"@type": "SoftwareSourceCode" if kind == "library" else "SoftwareApplication",
+                    "name": project_info["title"], "description": summary}
+            if kind == "app":
+                data["operatingSystem"] = "Android"
         else:
-            json_ld = f"""<script type="application/ld+json">
-{{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "{esc(s.get('name', 'Vivek Umrao'))}",
-  "jobTitle": "System Architect",
-  "url": "https://ervivekumrao.github.io",
-  "sameAs": ["https://github.com/ervivekumrao", "https://www.linkedin.com/in/ervivekumrao/"]
-}}
-</script>"""
+            links = s.get("links", {})
+            data = {"@type": "Person", "name": s.get("name", ""), "jobTitle": "System Architect", "url": site_url,
+                    "sameAs": [links[k] for k in ("GitHub", "LinkedIn") if k in links]}
+        structured = json_ld(data)
 
         return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>(function(){{var t;try{{t=localStorage.getItem("theme");}}catch(e){{}}if(!t){{t="dark";}}document.documentElement.setAttribute("data-theme",t);}})();</script>
+<script>(function(){{var t;try{{t=localStorage.getItem("theme");}}catch(e){{}}if(!t){{t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}}document.documentElement.setAttribute("data-theme",t);}})();</script>
 <title>{esc(title)} &bull; {esc(s.get('name'))}</title><meta name="description" content="{esc(desc or s.get('tagline'))}">
 <meta property="og:title" content="{esc(title)} &bull; {esc(s.get('name'))}">
 <meta property="og:description" content="{esc(desc or s.get('tagline'))}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="{og_image}">
-{json_ld}
+{seo}
+{structured}
 <link rel="icon" type="{icon_type}" href="{icon_href}">
 <link rel="apple-touch-icon" href="{icon_href}">
-<link rel="stylesheet" href="{self.url('style.css')}"></head><body>
+<link rel="stylesheet" href="{self.url('style.css')}">{theme_css}<script src="{self.url('app.js')}" defer></script></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
 {header_html}
-<main>
+<main id="main">
 {body}
 </main>
 {footer_html}
@@ -661,6 +707,8 @@ def render_project(site: Site, p: dict, versions: list[dict], root: Path):
 """
 
     desc_content = md_to_html(p.get("description", ""))
+    for shot in screenshots:
+        desc_content = re.sub(rf"""<img\b[^>]*\bsrc=["']assets/{re.escape(shot)}["'][^>]*>\s*""", "", desc_content)
     desc_section = f"""
 <section class="proj-section" id="details">
   {desc_content}
@@ -714,7 +762,7 @@ def render_project(site: Site, p: dict, versions: list[dict], root: Path):
 </section>
 """
 
-    body = hero_html + shots_section + desc_section + extra_section
+    body = hero_html + desc_section + shots_section + extra_section
 
     project_info = {
         "id": pid,
@@ -727,10 +775,13 @@ def render_project(site: Site, p: dict, versions: list[dict], root: Path):
         "has_license": (root / "license.md").exists(),
         "tagline": p.get("tagline", ""),
         "cat_badge": cat_badge,
+        "theme": p.get("theme"),
+        "og_image": next((site.url(f"{pid}/assets/{n}") for n in ("feature_graphic.png", "icon.png")
+                          if (root / "assets" / n).exists()), None),
         "current_subpage": "overview"
     }
 
-    site.write(f"{pid}/index.html", site.page(p["name"], body, p.get("tagline", ""), icon_url=tab_icon_url, project_info=project_info))
+    site.write(f"{pid}/index.html", site.page(p["name"], body, p.get("tagline", ""), icon_url=tab_icon_url, project_info=project_info, path=f"{pid}/"))
 
     aliases = p.get("aliases", [])
     for alias in aliases:
@@ -789,7 +840,7 @@ def render_project(site: Site, p: dict, versions: list[dict], root: Path):
 """
         lic_project_info = dict(project_info)
         lic_project_info["current_subpage"] = "license"
-        site.write(f"{pid}/license/index.html", site.page(f"{p['name']} License Information", lic_body, icon_url=tab_icon_url, project_info=lic_project_info))
+        site.write(f"{pid}/license/index.html", site.page(f"{p['name']} License Information", lic_body, icon_url=tab_icon_url, project_info=lic_project_info, path=f"{pid}/license/"))
 
     if (root / "privacy.md").exists():
         priv_body = f"""
@@ -806,7 +857,7 @@ def render_project(site: Site, p: dict, versions: list[dict], root: Path):
 """
         priv_project_info = dict(project_info)
         priv_project_info["current_subpage"] = "privacy"
-        site.write(f"{pid}/privacy/index.html", site.page(f"{p['name']} Privacy Policy", priv_body, icon_url=tab_icon_url, project_info=priv_project_info))
+        site.write(f"{pid}/privacy/index.html", site.page(f"{p['name']} Privacy Policy", priv_body, icon_url=tab_icon_url, project_info=priv_project_info, path=f"{pid}/privacy/"))
 
 
 def render_profile_sections(site: Site, profile: dict, experience: dict) -> str:
@@ -855,7 +906,10 @@ def render_profile_sections(site: Site, profile: dict, experience: dict) -> str:
     for role in experience.get("roles", []):
         title_sub_html = f" <span style='font-size:0.95rem;font-weight:500;color:var(--mut)'>{esc(role['title_sub'])}</span>" if role.get("title_sub") else ""
         note_html = f"<div class='exp-note'>{esc(role['note'])}</div>" if role.get("note") else ""
-        bullets = "".join(f"<li>{bullet}</li>" for bullet in role.get("highlights", []))
+        items = [f"<li>{bullet}</li>" for bullet in role.get("highlights", [])]
+        bullets = "".join(items[:3])
+        more = (f"<details class='exp-more'><summary>{len(items) - 3} more highlight{'s' if len(items) > 4 else ''}</summary>"
+                f"<ul class='exp-list'>{''.join(items[3:])}</ul></details>") if len(items) > 3 else ""
         role_cards.append(
             f"<div class='exp-card'>"
             f"  <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.5rem'>"
@@ -866,7 +920,7 @@ def render_profile_sections(site: Site, profile: dict, experience: dict) -> str:
             f"    <div class='tag' style='font-weight:600'>{esc(role['period'])}</div>"
             f"  </div>"
             f"  {note_html}"
-            f"  <ul class='exp-list'>{bullets}</ul>"
+            f"  <ul class='exp-list'>{bullets}</ul>{more}"
             f"</div>"
         )
 

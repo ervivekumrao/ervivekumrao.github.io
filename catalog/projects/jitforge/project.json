@@ -7,7 +7,7 @@
   "order": 2,
   "published": true,
   "tagline": "Enterprise In-Memory Java Runtime Compilation, JIT Execution & Tiered Bytecode Microservice Engine on Java 21 Loom Virtual Threads.",
-  "banner_dark": "jitforge-hero-render.jpg",
+  "banner_dark": "jitforge-banner-render.jpg",
   "banner_light": "jitforge-light-render.jpg",
   "icon_dark": "jitforge-tile-dark.svg",
   "icon_light": "jitforge-tile-light.svg",

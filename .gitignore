@@ -102,3 +102,6 @@ $RECYCLE.BIN/
 *~
 .fuse_hidden*
 .directory
+
+# Local paths to app source code
+app-paths.local.json
