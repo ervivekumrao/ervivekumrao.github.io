@@ -37,7 +37,9 @@
     "ocr_scanning.svg",
     "family_profiles.svg",
     "biometric_security.svg",
-    "feature_graphic.png"
+    "feature_graphic.jpg"
   ],
-  "application_category": "HealthApplication"
+  "application_category": "HealthApplication",
+  "version": "0.0.7",
+  "version_code": 7
 }

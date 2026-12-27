@@ -36,7 +36,9 @@
     "notification_hooks.svg",
     "realtime_analytics.svg",
     "visual_history.svg",
-    "feature_graphic.png"
+    "feature_graphic.jpg"
   ],
-  "application_category": "ProductivityApplication"
+  "application_category": "ProductivityApplication",
+  "version": "3.0.3",
+  "version_code": 29
 }

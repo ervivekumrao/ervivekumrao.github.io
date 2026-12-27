@@ -53,5 +53,7 @@
     "qr_setup.svg",
     "app_security.svg"
   ],
-  "application_category": "LifestyleApplication"
+  "application_category": "LifestyleApplication",
+  "version": "3.1.2",
+  "version_code": 62
 }

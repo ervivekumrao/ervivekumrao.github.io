@@ -35,7 +35,9 @@
     "crm_sync.svg",
     "aht_analytics.svg",
     "resume_audio_sync.svg",
-    "feature_graphic.png"
+    "feature_graphic.jpg"
   ],
-  "application_category": "BusinessApplication"
+  "application_category": "BusinessApplication",
+  "version": "1.1.0",
+  "version_code": 110
 }

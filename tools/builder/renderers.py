@@ -822,7 +822,7 @@ def render_project(site: Site, p: dict, versions: list[dict], root: Path):
         "cat_badge": cat_badge,
         "theme": p.get("theme"),
         "application_category": p.get("application_category", ""),
-        "og_image": next((site.url(f"{pid}/assets/{n}") for n in ("feature_graphic.png", "icon.png")
+        "og_image": next((site.url(f"{pid}/assets/{n}") for n in ("feature_graphic.png", "feature_graphic.jpg", "icon.png")
                           if (root / "assets" / n).exists()), None),
         "current_subpage": "overview"
     }

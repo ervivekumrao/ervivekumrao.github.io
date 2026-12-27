@@ -35,7 +35,9 @@
     "sms_simulation.svg",
     "call_log_factory.svg",
     "one_tap_cleanup.svg",
-    "feature_graphic.png"
+    "feature_graphic.jpg"
   ],
-  "application_category": "DesignApplication"
+  "application_category": "DesignApplication",
+  "version": "2.0.0",
+  "version_code": 4
 }

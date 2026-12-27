@@ -35,7 +35,9 @@
     "ai_question_gen.svg",
     "auto_flashcards.svg",
     "ai_tutor_mode.svg",
-    "feature_graphic.png"
+    "feature_graphic.jpg"
   ],
-  "application_category": "EducationalApplication"
+  "application_category": "EducationalApplication",
+  "version": "0.0.7",
+  "version_code": 7
 }

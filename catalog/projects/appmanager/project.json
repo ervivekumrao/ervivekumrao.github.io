@@ -35,7 +35,9 @@
     "bloatware_freeze.svg",
     "policy_engine.svg",
     "qr_provisioning.svg",
-    "feature_graphic.png"
+    "feature_graphic.jpg"
   ],
-  "application_category": "UtilitiesApplication"
+  "application_category": "UtilitiesApplication",
+  "version": "2.3.6",
+  "version_code": 16
 }
