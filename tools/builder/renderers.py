@@ -512,7 +512,7 @@ class Site:
         seo = ""
         if canonical:
             seo += f'<link rel="canonical" href="{esc(canonical)}"><meta property="og:url" content="{esc(canonical)}">'
-        image = (project_info or {}).get("og_image")
+        image = (project_info or {}).get("og_image") or self.url("og-home.jpg")
         if site_url and image:
             seo += f'<meta property="og:image" content="{esc(site_url + image)}">'
         if project_info:
