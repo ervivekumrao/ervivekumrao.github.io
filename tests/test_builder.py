@@ -185,6 +185,11 @@ class TestSiteRendering(unittest.TestCase):
         self.assertNotIn("operatingSystem", read("jitforge/index.html").split("ld+json")[1].split("</script>")[0])
         self.assertNotIn("fonts.googleapis", read("style.css"))
 
+        not_found = read("404.html")
+        self.assertIn('"/mockupmaster/":"/mockupmaster/"', not_found)
+        self.assertIn("location.pathname.toLowerCase()", not_found)
+        self.assertIn("location.replace(target+location.search+location.hash)", not_found)
+
     def test_full_build_site_e2e(self):
         fixture_path = ROOT / "tools" / "fixtures" / "manifests.sample.json"
         out_dir = Path(self.temp_dir) / "dist"

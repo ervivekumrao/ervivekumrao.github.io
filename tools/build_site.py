@@ -177,7 +177,32 @@ def main() -> int:
 
     site.write("index.html", site.page(cfg.get("name", "Home"), body, cfg.get("tagline", ""), path=""))
 
-    not_found = ("<div class='proj-hero-card'><h1>Page not found</h1>"
+    route_map = {}
+    for p, root in projects:
+        pid = p["id"]
+        subpages = [n for n in ("privacy", "license") if (root / f"{n}.md").exists()]
+        route_map[site.url(f"{pid}/").lower()] = site.url(f"{pid}/")
+        for n in subpages:
+            route_map[site.url(f"{pid}/{n}/").lower()] = site.url(f"{pid}/{n}/")
+        for alias in p.get("aliases", []):
+            route_map[site.url(f"{alias}/").lower()] = site.url(f"{pid}/")
+            if "privacy" in subpages:
+                route_map[site.url(f"{alias}/privacy/").lower()] = site.url(f"{pid}/privacy/")
+
+    routes_json = json.dumps(route_map, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    redirect_script = (
+        "<script>(function(){"
+        f"var routes={routes_json};"
+        "var p=location.pathname.toLowerCase();"
+        "var k=p.endsWith('/')?p:p+'/';"
+        "var target=routes[k];"
+        "if(target&&target!==location.pathname){"
+        "location.replace(target+location.search+location.hash);"
+        "}"
+        "})();</script>"
+    )
+    not_found = (redirect_script
+                 + "<div class='proj-hero-card'><h1>Page not found</h1>"
                  f"<p>This address does not exist. <a href='{site.url('')}'>Go to the home page</a>.</p></div>")
     site.write("404.html", site.page("Page not found", not_found))
     site_url = cfg.get("site_url", "").rstrip("/")
