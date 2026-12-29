@@ -48,5 +48,22 @@
   ],
   "application_category": "LifestyleApplication",
   "version": "3.2.0",
-  "version_code": 63
+  "version_code": 63,
+  "release": {
+    "schema": 1,
+    "app_id": "childsafe",
+    "name": "Child Safe",
+    "package": "control.child.device",
+    "version_name": "3.2.0",
+    "version_code": 63,
+    "min_sdk": 28,
+    "sha256": "b93d11f1291b2d737112d82ad09e833571aa53a1684bb26d93664cdc2a7431e2",
+    "size_bytes": 9151243,
+    "cert_sha256_hex": "7838dff5ad025ef9de6fbc74f84bfad045d42f9c575f8f19acf4c07ad422c9ca",
+    "cert_sha256_b64url": "eDjf9a0CXvneb7x0-Ev60EXUL5xXX48ZrPTAetQiyco",
+    "device_owner": true,
+    "url_versioned": "https://github.com/ervivekumrao/ChildSafe/releases/download/latest/ChildSafe-update.apk",
+    "url_latest": "https://github.com/ervivekumrao/ChildSafe/releases/download/latest/ChildSafe-update.apk",
+    "released_at": "2026-12-29T00:00:00Z"
+  }
 }

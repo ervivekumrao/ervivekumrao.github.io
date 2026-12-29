@@ -61,6 +61,8 @@ def main() -> int:
     sections = {"app": [], "library": [], "other": []}
     for p, root in projects:
         versions = by_app.get(p["id"], [])
+        if not versions and isinstance(p.get("release"), dict):
+            versions = [p["release"]]
         render_project(site, p, versions, root)
         pid = p["id"]
         ptype = p.get("type", "app")
