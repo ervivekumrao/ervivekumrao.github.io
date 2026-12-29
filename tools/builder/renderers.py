@@ -555,6 +555,31 @@ class Site:
 def render_download(_site: Site, p: dict, versions: list[dict]) -> str:
     """Renders the build version, binary checksums, and DPM provisioning QR code for app pages."""
     if not versions:
+        ver = p.get("version")
+        if ver:
+            vc = p.get("version_code")
+            vc_html = f" &bull; Build <strong>{esc(vc)}</strong>" if vc else ""
+            pkg = p.get("package", "")
+            pkg_html = f"<div style=\"font-size:0.82rem;margin-top:0.5rem;color:var(--mut)\"><strong>Package:</strong> <code>{esc(pkg)}</code></div>" if pkg else ""
+            return f"""
+<section class="proj-section" id="download">
+  <h2 class="proj-section-title">📲 Version &amp; Security Metadata</h2>
+  <div class="download-hero">
+    <div class="download-card">
+      <div>
+        <div style="font-size:0.82rem;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:0.5px">Current Version</div>
+        <div style="font-size:1.75rem;font-weight:800;color:var(--fg);margin:0.25rem 0">v{esc(ver)}</div>
+        <div style="font-size:0.88rem;color:var(--mut)">Google Play / Catalog Release{vc_html}</div>
+        {pkg_html}
+      </div>
+    </div>
+    <div class="download-card">
+      <div style="font-size:0.82rem;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:0.5px">Distribution</div>
+      <p class="mut" style="font-size:0.88rem;margin:0.5rem 0 0">No direct APK binary manifest is attached yet. Install or track updates via Google Play above.</p>
+    </div>
+  </div>
+</section>
+"""
         return """
 <section class="proj-section" id="download">
   <h2 class="proj-section-title">📲 Version &amp; Security Metadata</h2>
