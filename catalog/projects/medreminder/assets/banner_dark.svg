@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="500" viewBox="0 0 1024 500" role="img" aria-label="Med Reminder feature graphic">
+  <defs>
+    <linearGradient id="fgbg" x1="0" y1="0" x2="1024" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0A1112"/>
+      <stop offset="1" stop-color="#102427"/>
+    </linearGradient>
+    <linearGradient id="icbg" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#163033"/>
+      <stop offset="1" stop-color="#0B181A"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="500" fill="url(#fgbg)"/>
+  <!-- Subtle background EKG wave -->
+  <circle cx="839.68" cy="250" r="275" fill="#5CE1CE" fill-opacity="0.07"/>
+  <path d="M0,410 H256 L286.72,360 L317.44,450 L348.16,410 H696.32 L727.04,370 L757.76,445 L788.48,410 H1024" fill="none" stroke="#5CE1CE" stroke-opacity="0.16" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g transform="translate(0.0,0.0) scale(1.0000)">
+    <!-- Left Content -->
+    <g transform="translate(68,94)">
+      <rect width="74" height="74" rx="18" fill="url(#icbg)" stroke="#233438" stroke-width="1.5"/>
+      <g transform="translate(4,4) scale(0.61)">
+        
+  <g>
+    <circle cx="72" cy="58" r="22" fill="#111B1D" stroke="#5CE1CE" stroke-width="2.20"/>
+    <line x1="72" y1="58" x2="64" y2="47" stroke="#5CE1CE" stroke-width="2.80" stroke-linecap="round"/>
+    <line x1="72" y1="58" x2="84" y2="47" stroke="#5CE1CE" stroke-width="2.80" stroke-linecap="round"/>
+    <circle cx="72" cy="58" r="2.4" fill="#5CE1CE"/>
+    <rect x="32" y="20" width="24" height="68" rx="12" ry="12" fill="#5CE1CE"/>
+    <path d="M32,54 H56 V76 A12,12 0 0 1 44,88 A12,12 0 0 1 32,76 Z" fill="#00332C" fill-opacity="0.2"/>
+    <path d="M32,54 H38 L41,47.5 L44,60.5 L47,50.5 L50,54 H56" fill="none" stroke="#00332C" stroke-width="2.80" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+      </g>
+      <text x="92" y="48" font-family="Segoe UI, Inter, Roboto, Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="-1">
+        <tspan fill="#E4ECEC">Med </tspan><tspan fill="#5CE1CE">Reminder</tspan>
+      </text>
+      <text y="128" font-family="Segoe UI, Inter, Roboto, Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="-1.2" fill="#E4ECEC">
+        Never Miss a Dose.
+      </text>
+      <text y="170" font-family="Segoe UI, Inter, Roboto, Arial, sans-serif" font-size="20" font-weight="500" fill="#A9BCBE">
+        Local-first reminders, label scanning, voice input &amp;
+      </text>
+      <text y="198" font-family="Segoe UI, Inter, Roboto, Arial, sans-serif" font-size="20" font-weight="500" fill="#A9BCBE">
+        adherence tracking — designed for peace of mind.
+      </text>
+
+      <!-- Feature Pills -->
+      <g transform="translate(0,238)">
+        <rect width="142" height="36" rx="18" fill="#004F45"/>
+        <text x="71" y="23" text-anchor="middle" font-family="Segoe UI, Inter, Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#5CE1CE">Smart Alarms</text>
+
+        <rect x="154" width="134" height="36" rx="18" fill="#004F45"/>
+        <text x="221" y="23" text-anchor="middle" font-family="Segoe UI, Inter, Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#5CE1CE">OCR Scan</text>
+
+        <rect x="300" width="166" height="36" rx="18" fill="#004F45"/>
+        <text x="383" y="23" text-anchor="middle" font-family="Segoe UI, Inter, Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#5CE1CE">Private &amp; Offline</text>
+      </g>
+    </g>
+
+    <!-- Right Showcase Card -->
+    <g transform="translate(626,64)">
+      <rect width="332" height="372" rx="28" fill="#152124" stroke="#233438" stroke-width="2"/>
+      <!-- Header -->
+      <rect x="24" y="24" width="284" height="62" rx="16" fill="#004F45"/>
+      <text x="42" y="51" font-family="Segoe UI, Inter, Roboto, Arial, sans-serif" font-size="13" font-weight="700" fill="#5CE1CE">TODAY'S ADHERENCE</text>
+      <text x="42" y="74" font-family="Segoe UI, Inter, Roboto, Arial, sans-serif" font-size="19" font-weight="800" fill="#E4ECEC">3 of 4 Doses Taken</text>
+      <circle cx="274" cy="55" r="18" fill="none" stroke="#233438" stroke-width="4"/>
+      <path d="M274,37 A18,18 0 1 1 256,55" fill="none" stroke="#5CE1CE" stroke-width="4" stroke-linecap="round"/>
+
+      <!-- Dose Row 1 -->
+      <g transform="translate(24,108)">
+        <rect width="284" height="66" rx="16" fill="#1B292D"/>
+        <rect x="14" y="16" width="18" height="34" rx="9" fill="#5CE1CE"/>
+        <text x="46" y="30" font-family="Segoe UI, Inter, Roboto, Arial, sans-serif" font-size="16" font-weight="700" fill="#E4ECEC">Morning Vitamin</text>
+        <text x="46" y="49" font-family="Segoe UI, Inter, Roboto, Arial, sans-serif" font-size="12" fill="#A9BCBE">08:00 AM • Taken</text>
+        <circle cx="256" cy="33" r="13" fill="#5CE1CE"/>
+        <path d="M250,33 L254,37 L262,29" fill="none" stroke="#00332C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+
+      <!-- Dose Row 2 -->
+      <g transform="translate(24,186)">
+        <rect width="284" height="66" rx="16" fill="#1B292D" stroke="#5CE1CE" stroke-width="1.5"/>
+        <rect x="14" y="16" width="18" height="34" rx="9" fill="#F472B6"/>
+        <text x="46" y="30" font-family="Segoe UI, Inter, Roboto, Arial, sans-serif" font-size="16" font-weight="700" fill="#E4ECEC">Daily Prescription</text>
+        <text x="46" y="49" font-family="Segoe UI, Inter, Roboto, Arial, sans-serif" font-size="12" fill="#A9BCBE">01:00 PM • Due Now</text>
+        <rect x="218" y="19" width="52" height="28" rx="14" fill="#5CE1CE"/>
+        <text x="244" y="37" text-anchor="middle" font-family="Segoe UI, Inter, Roboto, Arial, sans-serif" font-size="12" font-weight="700" fill="#00332C">Take</text>
+      </g>
+
+      <!-- Dose Row 3 -->
+      <g transform="translate(24,264)">
+        <rect width="284" height="66" rx="16" fill="#1B292D"/>
+        <rect x="14" y="16" width="18" height="34" rx="9" fill="#A9BCBE" fill-opacity="0.5"/>
+        <text x="46" y="30" font-family="Segoe UI, Inter, Roboto, Arial, sans-serif" font-size="16" font-weight="700" fill="#E4ECEC">Evening Supplement</text>
+        <text x="46" y="49" font-family="Segoe UI, Inter, Roboto, Arial, sans-serif" font-size="12" fill="#A9BCBE">08:30 PM • Upcoming</text>
+      </g>
+
+      <!-- Footer badge -->
+      <text x="166" y="352" text-anchor="middle" font-family="Segoe UI, Inter, Roboto, Arial, sans-serif" font-size="12" font-weight="600" fill="#A9BCBE">
+        AES-256 Encrypted Backup • Biometric Lock
+      </text>
+    </g>
+  </g>
+</svg>
