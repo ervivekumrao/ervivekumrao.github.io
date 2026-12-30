@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 500" width="1024" height="500" role="img" aria-label="Office Time Counter Feature Graphic Light">
+  <defs>
+    <linearGradient id="fg-bg-l" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="52%" stop-color="#EEF7FB"/>
+      <stop offset="100%" stop-color="#D7ECF8"/>
+    </linearGradient>
+    <radialGradient id="fg-glow-l" cx="80%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#0288D1" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0288D1" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="fg-card-shadow-l" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="20" flood-color="#00677A" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="1024" height="500" fill="url(#fg-bg-l)"/>
+  <rect width="1024" height="500" fill="url(#fg-glow-l)"/>
+  <!-- Subtle background rings -->
+  <circle cx="810" cy="250" r="210" fill="none" stroke="#00677A" stroke-opacity="0.06" stroke-width="2"/>
+  <circle cx="810" cy="250" r="160" fill="none" stroke="#0288D1" stroke-opacity="0.09" stroke-width="2"/>
+  <!-- Left column -->
+  <g transform="translate(64,86)">
+    <!-- Mini app icon -->
+    <g filter="url(#fg-card-shadow-l)">
+      <rect width="64" height="64" rx="16" fill="#FFFFFF"/>
+      <g transform="translate(32,32) scale(0.58)">
+        <circle r="34" fill="none" stroke="#1A237E" stroke-opacity="0.16" stroke-width="6"/>
+        <path d="M 0 -34 A 34 34 0 0 1 29.44 -17" fill="none" stroke="#0288D1" stroke-width="6.5" stroke-linecap="round"/>
+        <circle cx="29.44" cy="-17" r="9.5" fill="#0288D1" fill-opacity="0.24"/>
+        <circle cx="29.44" cy="-17" r="5.5" fill="#0288D1"/>
+        <circle cx="29.44" cy="-17" r="2.5" fill="#1A237E"/>
+        <circle r="3" fill="#1A237E"/>
+      </g>
+    </g>
+    <text x="80" y="30" font-family="Inter, 'Segoe UI', Roboto, system-ui, sans-serif" font-size="16" font-weight="700" letter-spacing="1.6" fill="#00677A">PRODUCTIVITY &amp; WELLNESS</text>
+    <text x="80" y="54" font-family="Inter, 'Segoe UI', Roboto, system-ui, sans-serif" font-size="15" font-weight="500" fill="#64748B">Built with Material 3</text>
+
+    <text x="0" y="138" font-family="Inter, 'Segoe UI', Roboto, system-ui, sans-serif" font-size="54" font-weight="800" letter-spacing="-1.6" fill="#0F172A">Office Time</text>
+    <text x="0" y="196" font-family="Inter, 'Segoe UI', Roboto, system-ui, sans-serif" font-size="54" font-weight="800" letter-spacing="-1.6" fill="#00677A">Counter</text>
+    <text x="0" y="242" font-family="Inter, 'Segoe UI', Roboto, system-ui, sans-serif" font-size="21" font-weight="500" fill="#475569">Track work hours effortlessly. Stay balanced every day.</text>
+
+    <!-- Benefit pills -->
+    <g transform="translate(0,276)">
+      <rect width="154" height="38" rx="19" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+      <circle cx="20" cy="19" r="4.5" fill="#0288D1"/>
+      <text x="33" y="24" font-family="Inter, 'Segoe UI', Roboto, system-ui, sans-serif" font-size="14" font-weight="600" fill="#1E293B">Auto Logging</text>
+
+      <g transform="translate(166,0)">
+        <rect width="166" height="38" rx="19" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+        <circle cx="20" cy="19" r="4.5" fill="#43A047"/>
+        <text x="33" y="24" font-family="Inter, 'Segoe UI', Roboto, system-ui, sans-serif" font-size="14" font-weight="600" fill="#1E293B">Smart Wellness</text>
+      </g>
+
+      <g transform="translate(344,0)">
+        <rect width="156" height="38" rx="19" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+        <circle cx="20" cy="19" r="4.5" fill="#00677A"/>
+        <text x="33" y="24" font-family="Inter, 'Segoe UI', Roboto, system-ui, sans-serif" font-size="14" font-weight="600" fill="#1E293B">Leave Planner</text>
+      </g>
+    </g>
+  </g>
+  <!-- Right column: Floating app summary card -->
+  <g transform="translate(658,82)" filter="url(#fg-card-shadow-l)">
+    <rect width="302" height="336" rx="28" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <!-- Card header -->
+    <text x="26" y="42" font-family="Inter, 'Segoe UI', Roboto, system-ui, sans-serif" font-size="14" font-weight="700" fill="#00677A">WEEKLY PROGRESS</text>
+    <text x="26" y="64" font-family="Inter, 'Segoe UI', Roboto, system-ui, sans-serif" font-size="12" font-weight="500" fill="#64748B">Predicted Exit: 18:15</text>
+    <!-- Hero orbital ring -->
+    <g transform="translate(151,164)">
+      <circle r="66" fill="none" stroke="#1A237E" stroke-opacity="0.1" stroke-width="12"/>
+      <path d="M 0 -66 A 66 66 0 1 1 -57 33" fill="none" stroke="#0288D1" stroke-width="12" stroke-linecap="round"/>
+      <circle cx="-57" cy="33" r="11" fill="#0288D1" fill-opacity="0.22"/>
+      <circle cx="-57" cy="33" r="6" fill="#0288D1"/>
+      <text y="-2" text-anchor="middle" font-family="Inter, 'Segoe UI', Roboto, system-ui, sans-serif" font-size="28" font-weight="800" fill="#0F172A">34:20</text>
+      <text y="20" text-anchor="middle" font-family="Inter, 'Segoe UI', Roboto, system-ui, sans-serif" font-size="12" font-weight="600" fill="#64748B">of 40:00 hrs</text>
+    </g>
+    <!-- Mini wellness strip -->
+    <g transform="translate(26,258)">
+      <rect width="118" height="52" rx="14" fill="#F0F9FF"/>
+      <circle cx="20" cy="26" r="5" fill="#0288D1"/>
+      <text x="34" y="23" font-family="Inter, 'Segoe UI', Roboto, system-ui, sans-serif" font-size="11" font-weight="600" fill="#64748B">Water</text>
+      <text x="34" y="40" font-family="Inter, 'Segoe UI', Roboto, system-ui, sans-serif" font-size="14" font-weight="800" fill="#0F172A">1,500 ml</text>
+
+      <g transform="translate(132,0)">
+        <rect width="118" height="52" rx="14" fill="#F0FDF4"/>
+        <circle cx="20" cy="26" r="5" fill="#43A047"/>
+        <text x="34" y="23" font-family="Inter, 'Segoe UI', Roboto, system-ui, sans-serif" font-size="11" font-weight="600" fill="#64748B">Eye Care</text>
+        <text x="34" y="40" font-family="Inter, 'Segoe UI', Roboto, system-ui, sans-serif" font-size="14" font-weight="800" fill="#0F172A">6 breaks</text>
+      </g>
+    </g>
+  </g>
+</svg>

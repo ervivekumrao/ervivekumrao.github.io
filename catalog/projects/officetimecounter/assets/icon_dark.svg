@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Office Time Counter App Icon Dark">
+  <defs>
+    <!-- Deep harbor midnight gradient -->
+    <radialGradient id="bg-base-d" cx="38%" cy="26%" r="85%">
+      <stop offset="0%" stop-color="#1E3546"/>
+      <stop offset="48%" stop-color="#0F1A22"/>
+      <stop offset="100%" stop-color="#070C10"/>
+    </radialGradient>
+    <radialGradient id="bg-glow-d" cx="72%" cy="34%" r="48%">
+      <stop offset="0%" stop-color="#55D5EC" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#55D5EC" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Elevated dark slate dial face -->
+    <linearGradient id="dial-face-d" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1B2A34"/>
+      <stop offset="100%" stop-color="#0E171D"/>
+    </linearGradient>
+    <linearGradient id="dial-rim-d" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#55D5EC" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#0288D1" stop-opacity="0.10"/>
+    </linearGradient>
+    <!-- Active luminous cyan arc -->
+    <linearGradient id="arc-grad-d" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A6EEFF"/>
+      <stop offset="50%" stop-color="#55D5EC"/>
+      <stop offset="100%" stop-color="#0288D1"/>
+    </linearGradient>
+    <!-- Satellite sphere -->
+    <radialGradient id="sat-grad-d" cx="34%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#E0F7FF"/>
+      <stop offset="42%" stop-color="#55D5EC"/>
+      <stop offset="100%" stop-color="#0288D1"/>
+    </radialGradient>
+    <radialGradient id="sat-halo-d" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#55D5EC" stop-opacity="0.48"/>
+      <stop offset="58%" stop-color="#38BDF8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hub-grad-d" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#BAE6FD"/>
+    </radialGradient>
+    <filter id="dial-shadow-d" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="28" stdDeviation="38" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+    <filter id="arc-glow-d" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="0" stdDeviation="16" flood-color="#55D5EC" flood-opacity="0.48"/>
+    </filter>
+    <filter id="sat-shadow-d" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="0" stdDeviation="18" flood-color="#55D5EC" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <rect width="1024" height="1024" fill="url(#bg-base-d)"/>
+  <rect width="1024" height="1024" fill="url(#bg-glow-d)"/>
+
+  <circle cx="512" cy="512" r="414" fill="none" stroke="#55D5EC" stroke-opacity="0.08" stroke-width="4"/>
+
+  <g filter="url(#dial-shadow-d)">
+    <circle cx="512" cy="512" r="356" fill="url(#dial-face-d)"/>
+    <circle cx="512" cy="512" r="353" fill="none" stroke="url(#dial-rim-d)" stroke-width="5"/>
+  </g>
+
+  <!-- Dial ticks -->
+  <g transform="translate(512,512)" stroke-linecap="round">
+    <line y1="-218" y2="-190" stroke="#55D5EC" stroke-opacity="0.65" stroke-width="10"/>
+    <line x1="218" x2="190" stroke="#E0F2FE" stroke-opacity="0.25" stroke-width="8"/>
+    <line y1="218" y2="190" stroke="#E0F2FE" stroke-opacity="0.25" stroke-width="8"/>
+    <line x1="-218" x2="-190" stroke="#E0F2FE" stroke-opacity="0.25" stroke-width="8"/>
+    <g stroke="#E0F2FE" stroke-opacity="0.16" stroke-width="6">
+      <line y1="-214" y2="-196" transform="rotate(30)"/>
+      <line y1="-214" y2="-196" transform="rotate(60)"/>
+      <line y1="-214" y2="-196" transform="rotate(120)"/>
+      <line y1="-214" y2="-196" transform="rotate(150)"/>
+      <line y1="-214" y2="-196" transform="rotate(210)"/>
+      <line y1="-214" y2="-196" transform="rotate(240)"/>
+      <line y1="-214" y2="-196" transform="rotate(300)"/>
+      <line y1="-214" y2="-196" transform="rotate(330)"/>
+    </g>
+  </g>
+
+  <!-- Inner subtle well -->
+  <circle cx="512" cy="512" r="144" fill="#13222B" fill-opacity="0.85" stroke="#55D5EC" stroke-opacity="0.18" stroke-width="3"/>
+
+  <!-- Orbital track ring -->
+  <circle cx="512" cy="512" r="272" fill="none" stroke="#E0F2FE" stroke-opacity="0.11" stroke-width="46"/>
+
+  <!-- Precision hands -->
+  <g transform="translate(512,512)">
+    <line x1="0" y1="0" x2="0" y2="-176" stroke="#E0F2FE" stroke-opacity="0.22" stroke-width="14" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="188" y2="-108" stroke="#55D5EC" stroke-width="16" stroke-linecap="round"/>
+  </g>
+
+  <!-- Active arc -->
+  <g transform="translate(512,512)" filter="url(#arc-glow-d)">
+    <path d="M 0 -272 A 272 272 0 0 1 235.56 -136" fill="none" stroke="url(#arc-grad-d)" stroke-width="48" stroke-linecap="round"/>
+  </g>
+
+  <!-- Center hub -->
+  <g transform="translate(512,512)">
+    <circle r="44" fill="#0E171D" stroke="#55D5EC" stroke-opacity="0.35" stroke-width="4"/>
+    <circle r="28" fill="url(#hub-grad-d)"/>
+    <circle cx="-6" cy="-7" r="6" fill="#FFFFFF" fill-opacity="0.85"/>
+  </g>
+
+  <!-- Orbiting satellite particle -->
+  <g transform="translate(747.56,376)">
+    <circle r="98" fill="url(#sat-halo-d)"/>
+    <g filter="url(#sat-shadow-d)">
+      <circle r="52" fill="#0B1318"/>
+      <circle r="44" fill="url(#sat-grad-d)"/>
+      <circle cx="-13" cy="-14" r="10" fill="#FFFFFF" fill-opacity="0.8"/>
+      <circle r="14" fill="#0B1318"/>
+      <circle cx="-3" cy="-3" r="3.5" fill="#A6EEFF" fill-opacity="0.9"/>
+    </g>
+  </g>
+</svg>
