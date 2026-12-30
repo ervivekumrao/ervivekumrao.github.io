@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 108 108" role="img" aria-label="App Manager Icon">
+  <defs>
+    
+    
+    
+    <linearGradient id="ic-dark-square-shield" x1="22" y1="16" x2="86" y2="94" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#A7FFEB"/><stop offset="48%" stop-color="#4FD1C5"/><stop offset="100%" stop-color="#0D7377"/></linearGradient>
+    <linearGradient id="ic-dark-square-m1" x1="40" y1="35.5" x2="51.5" y2="47" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#CCFBF1"/><stop offset="100%" stop-color="#2DD4BF"/></linearGradient>
+    <linearGradient id="ic-dark-square-m2" x1="60" y1="35.5" x2="71.5" y2="47" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#99F6E4"/><stop offset="100%" stop-color="#14B8A6"/></linearGradient>
+    <linearGradient id="ic-dark-square-m3" x1="40" y1="55.5" x2="51.5" y2="67" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#2DD4BF"/><stop offset="100%" stop-color="#0F766E"/></linearGradient>
+    <linearGradient id="ic-dark-square-m4" x1="60" y1="55.5" x2="71.5" y2="67" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#14B8A6"/><stop offset="100%" stop-color="#0B4F54"/></linearGradient>
+  </defs>
+  <g transform="translate(54 54) scale(0.992) translate(-54 -55)">
+    <path d="M54 16L86 29v26c0 23-32 39-32 39S22 78 22 55V29z" fill="none" stroke="url(#ic-dark-square-shield)" stroke-width="6" stroke-linejoin="round"/>
+    <rect x="36.5" y="35.5" width="15" height="15" rx="3.5" fill="url(#ic-dark-square-m1)"/>
+    <rect x="56.5" y="35.5" width="15" height="15" rx="3.5" fill="url(#ic-dark-square-m2)"/>
+    <rect x="36.5" y="55.5" width="15" height="15" rx="3.5" fill="url(#ic-dark-square-m3)"/>
+    <rect x="56.5" y="55.5" width="15" height="15" rx="3.5" fill="url(#ic-dark-square-m4)"/>
+  </g>
+</svg>

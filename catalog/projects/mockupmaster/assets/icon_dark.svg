@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72" width="512" height="512" role="img" aria-label="Mockup Master logo mark">
+  <defs>
+    <linearGradient id="mmLeft" x1="35" y1="34" x2="54" y2="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="mmRight" x1="54" y1="34" x2="73" y2="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+  </defs>
+  <g>
+    <path d="M 35,72 L 35,46 C 35,36 45,34 51,40 L 54,44 L 46,52 C 40,58 35,55 35,72 Z" fill="none" stroke="url(#mmLeft)" stroke-width="9.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 73,72 L 73,46 C 73,36 63,34 57,40 L 54,44 L 62,52 C 68,58 73,55 73,72 Z" fill="none" stroke="url(#mmRight)" stroke-width="9.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="54" cy="44" r="5" fill="#0F172A"/>
+    <circle cx="54" cy="44" r="2.5" fill="#FFFFFF"/>
+  </g>
+</svg>

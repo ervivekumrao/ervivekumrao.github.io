@@ -24,7 +24,7 @@ CATALOG = ROOT / "catalog"
 
 from tools.builder.utils import esc, get_project_titles, get_project_category_badge
 from tools.builder.github_api import fetch_manifests
-from tools.builder.renderers import Site, render_project, render_profile_sections
+from tools.builder.renderers import Site, _asset_url, render_project, render_profile_sections
 
 
 def main() -> int:
@@ -80,8 +80,8 @@ def main() -> int:
 
         icon_card = ""
         if icon_dark and icon_light and icon_dark != icon_light:
-            dark_url = site.url(f"{pid}/assets/{icon_dark}")
-            light_url = site.url(f"{pid}/assets/{icon_light}")
+            dark_url = _asset_url(site, pid, icon_dark, root / "assets")
+            light_url = _asset_url(site, pid, icon_light, root / "assets")
             icon_card = f"""
 <img src='{dark_url}' class='theme-dark-only' alt='{esc(main_title)} icon'>
 <img src='{light_url}' class='theme-light-only' alt='{esc(main_title)} icon'>

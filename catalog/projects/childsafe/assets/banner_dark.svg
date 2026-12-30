@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 500" width="1024" height="500" role="img" aria-label="Child Safe Feature Graphic">
+  <defs>
+    <radialGradient id="amberGlow" cx="80%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FCC419" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#0D0D10" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="softGlow" cx="15%" cy="15%" r="50%">
+      <stop offset="0%" stop-color="#FCC419" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#0D0D10" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="cardShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="20" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1024" height="500" fill="#0D0D10"/>
+  <rect width="1024" height="500" fill="url(#amberGlow)"/>
+  <rect width="1024" height="500" fill="url(#softGlow)"/>
+
+  <!-- Decorative subtle grid dots -->
+  <g opacity="0.16" fill="#52525B">
+    <circle cx="972" cy="36" r="2.2"/><circle cx="944" cy="36" r="2.2"/><circle cx="916" cy="36" r="2.2"/><circle cx="888" cy="36" r="2.2"/><circle cx="860" cy="36" r="2.2"/><circle cx="972" cy="64" r="2.2"/><circle cx="944" cy="64" r="2.2"/><circle cx="916" cy="64" r="2.2"/><circle cx="888" cy="64" r="2.2"/><circle cx="860" cy="64" r="2.2"/><circle cx="972" cy="92" r="2.2"/><circle cx="944" cy="92" r="2.2"/><circle cx="916" cy="92" r="2.2"/><circle cx="888" cy="92" r="2.2"/><circle cx="860" cy="92" r="2.2"/><circle cx="972" cy="120" r="2.2"/><circle cx="944" cy="120" r="2.2"/><circle cx="916" cy="120" r="2.2"/><circle cx="888" cy="120" r="2.2"/><circle cx="860" cy="120" r="2.2"/><circle cx="972" cy="148" r="2.2"/><circle cx="944" cy="148" r="2.2"/><circle cx="916" cy="148" r="2.2"/><circle cx="888" cy="148" r="2.2"/><circle cx="860" cy="148" r="2.2"/><circle cx="972" cy="176" r="2.2"/><circle cx="944" cy="176" r="2.2"/><circle cx="916" cy="176" r="2.2"/><circle cx="888" cy="176" r="2.2"/><circle cx="860" cy="176" r="2.2"/>
+  </g>
+
+  <!-- Brand Lockup -->
+  <g transform="translate(64 58)">
+    <rect width="64" height="64" rx="17" fill="#FCC419"/>
+    <g transform="translate(32 32) scale(0.116) translate(-256 -256)">
+      
+    <!-- Ears -->
+    <ellipse cx="122" cy="130" rx="58" ry="52" transform="rotate(-38 122 130)" fill="#18181B"/>
+    <ellipse cx="364" cy="116" rx="56" ry="50" transform="rotate(32 364 116)" fill="#18181B"/>
+    <!-- Head -->
+    <ellipse cx="242" cy="206" rx="148" ry="128" fill="#FFFFFF"/>
+    <!-- Eye patches -->
+    <ellipse cx="182" cy="184" rx="41" ry="50" transform="rotate(24 182 184)" fill="#18181B"/>
+    <ellipse cx="292" cy="184" rx="41" ry="50" transform="rotate(-24 292 184)" fill="#18181B"/>
+    <!-- Eye highlights / glint -->
+    <circle cx="204" cy="170" r="14.5" fill="#FFFFFF"/>
+    <circle cx="272" cy="170" r="14.5" fill="#FFFFFF"/>
+    <!-- Nose -->
+    <path d="M200 245 C197 232 281 232 278 245 C275 264 252 279 239 279 C226 279 203 264 200 245 Z" fill="#18181B"/>
+    <!-- Smile -->
+    <path d="M200 293 C218 313 260 313 276 293" fill="none" stroke="#18181B" stroke-width="15" stroke-linecap="round"/>
+    <!-- Waving arm / body swoop -->
+    <path d="M98 292
+             C120 264 152 280 184 316
+             C214 350 250 364 292 344
+             C326 327 360 288 386 228
+             C398 200 426 196 440 214
+             C454 233 446 272 420 318
+             C382 384 316 432 224 434
+             C122 436 66 404 66 350
+             C66 326 78 310 98 292 Z"
+          fill="#18181B"/>
+  
+    </g>
+    <text x="82" y="42" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="32" font-weight="800" letter-spacing="-0.8" fill="#F4F4F5">Child Safe</text>
+    <text x="84" y="59" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" letter-spacing="2" fill="#FCC419">PARENTAL CONTROL</text>
+  </g>
+
+  <!-- Headline -->
+  <text x="64" y="210" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="54" font-weight="800" letter-spacing="-2" fill="#F4F4F5">Calm, clear</text>
+  <text x="64" y="272" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="54" font-weight="800" letter-spacing="-2" fill="#F4F4F5">child safety.</text>
+
+  <!-- Subline -->
+  <text x="64" y="324" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="500" fill="#A8A8B2">Screen time limits, app controls, kiosk mode &amp; live location.</text>
+
+  <!-- Feature Pills -->
+  <g transform="translate(64 374)">
+    
+      <rect x="0" y="0" width="154" height="42" rx="21" fill="#28282F" stroke="#303038" stroke-width="1.5"/>
+      <text x="77" y="27" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#FCC419">App Limits</text>
+      
+      <rect x="168" y="0" width="154" height="42" rx="21" fill="#28282F" stroke="#303038" stroke-width="1.5"/>
+      <text x="245" y="27" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#FCC419">Kiosk Mode</text>
+      
+      <rect x="336" y="0" width="154" height="42" rx="21" fill="#28282F" stroke="#303038" stroke-width="1.5"/>
+      <text x="413" y="27" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#FCC419">Live Location</text>
+      
+  </g>
+
+  <!-- Stylized Device Frame / Calm Control Card Mockup -->
+  <g transform="translate(695 56)" filter="url(#cardShadow)">
+    <rect width="230" height="390" rx="34" fill="#1C1C21" stroke="#303038" stroke-width="2"/>
+    <!-- Speaker pill -->
+    <rect x="87" y="14" width="56" height="6" rx="3" fill="#28282F"/>
+
+    <!-- Hero Yellow Status Card inside phone -->
+    <rect x="18" y="34" width="194" height="108" rx="20" fill="#FCC419"/>
+    <circle cx="52" cy="70" r="19" fill="#FFFFFF"/>
+    <g transform="translate(52 70) scale(0.068) translate(-256 -256)">
+      
+    <!-- Ears -->
+    <ellipse cx="122" cy="130" rx="58" ry="52" transform="rotate(-38 122 130)" fill="#18181B"/>
+    <ellipse cx="364" cy="116" rx="56" ry="50" transform="rotate(32 364 116)" fill="#18181B"/>
+    <!-- Head -->
+    <ellipse cx="242" cy="206" rx="148" ry="128" fill="#FFFFFF"/>
+    <!-- Eye patches -->
+    <ellipse cx="182" cy="184" rx="41" ry="50" transform="rotate(24 182 184)" fill="#18181B"/>
+    <ellipse cx="292" cy="184" rx="41" ry="50" transform="rotate(-24 292 184)" fill="#18181B"/>
+    <!-- Eye highlights / glint -->
+    <circle cx="204" cy="170" r="14.5" fill="#FFFFFF"/>
+    <circle cx="272" cy="170" r="14.5" fill="#FFFFFF"/>
+    <!-- Nose -->
+    <path d="M200 245 C197 232 281 232 278 245 C275 264 252 279 239 279 C226 279 203 264 200 245 Z" fill="#18181B"/>
+    <!-- Smile -->
+    <path d="M200 293 C218 313 260 313 276 293" fill="none" stroke="#18181B" stroke-width="15" stroke-linecap="round"/>
+    <!-- Waving arm / body swoop -->
+    <path d="M98 292
+             C120 264 152 280 184 316
+             C214 350 250 364 292 344
+             C326 327 360 288 386 228
+             C398 200 426 196 440 214
+             C454 233 446 272 420 318
+             C382 384 316 432 224 434
+             C122 436 66 404 66 350
+             C66 326 78 310 98 292 Z"
+          fill="#18181B"/>
+  
+    </g>
+    <text x="84" y="66" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="800" fill="#18181B">Child Safe</text>
+    <text x="84" y="83" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#18181B" opacity="0.75">Protection Active</text>
+    <rect x="34" y="100" width="162" height="26" rx="13" fill="#18181B"/>
+    <text x="115" y="117" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#FCC419">Device Owner Active</text>
+
+    <!-- Tile 1: Screen Time -->
+    <rect x="18" y="156" width="194" height="54" rx="16" fill="#28282F"/>
+    <circle cx="46" cy="183" r="14" fill="#3A2F10"/>
+    <circle cx="46" cy="183" r="6" fill="none" stroke="#FCC419" stroke-width="2.2"/>
+    <text x="72" y="179" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#F4F4F5">Screen Time Limits</text>
+    <text x="72" y="195" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#A8A8B2">Daily &amp; weekly schedules</text>
+
+    <!-- Tile 2: Live Location -->
+    <rect x="18" y="220" width="194" height="54" rx="16" fill="#28282F"/>
+    <circle cx="46" cy="247" r="14" fill="#132B1D"/>
+    <circle cx="46" cy="247" r="5.5" fill="#4ADE80"/>
+    <text x="72" y="243" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#F4F4F5">Live Location</text>
+    <text x="72" y="259" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#A8A8B2">Real-time &amp; route history</text>
+
+    <!-- Tile 3: Kiosk Mode -->
+    <rect x="18" y="284" width="194" height="54" rx="16" fill="#28282F"/>
+    <circle cx="46" cy="311" r="14" fill="#3A2F10"/>
+    <rect x="40" y="305" width="12" height="12" rx="3" fill="#FCC419"/>
+    <text x="72" y="307" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#F4F4F5">Kiosk Mode</text>
+    <text x="72" y="323" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#A8A8B2">Approved apps only</text>
+
+    <!-- Bottom Nav pill preview -->
+    <rect x="34" y="354" width="162" height="20" rx="10" fill="#28282F"/>
+    <rect x="40" y="357" width="46" height="14" rx="7" fill="#FCC419"/>
+  </g>
+</svg>

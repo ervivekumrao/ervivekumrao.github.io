@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 500" width="1024" height="500">
+<defs>
+  <linearGradient id="fg-bg" x1="0" y1="0" x2="1024" y2="500" gradientUnits="userSpaceOnUse">
+    <stop offset="0%" stop-color="#0B0F1A"/>
+    <stop offset="55%" stop-color="#131B2E"/>
+    <stop offset="100%" stop-color="#0E1525"/>
+  </linearGradient>
+  <radialGradient id="orb1" cx="80%" cy="20%" r="55%">
+    <stop offset="0%" stop-color="#2563EB" stop-opacity="0.24"/>
+    <stop offset="100%" stop-color="#131B2E" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="orb2" cx="22%" cy="88%" r="45%">
+    <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.14"/>
+    <stop offset="100%" stop-color="#0B0F1A" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+    <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000000" flood-opacity="0.45"/>
+  </filter>
+  <filter id="sm-shadow" x="-20%" y="-20%" width="140%" height="150%">
+    <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.35"/>
+  </filter>
+</defs>
+
+<rect width="1024" height="500" fill="url(#fg-bg)"/>
+<rect width="1024" height="500" fill="url(#orb1)"/>
+<rect width="1024" height="500" fill="url(#orb2)"/>
+
+<!-- Subtle decorative arcs -->
+<circle cx="910" cy="420" r="240" fill="none" stroke="#A9C7FF" stroke-opacity="0.08" stroke-width="1.5"/>
+<circle cx="910" cy="420" r="170" fill="none" stroke="#FBBF24" stroke-opacity="0.12" stroke-width="1.5" stroke-dasharray="6 8"/>
+
+<!-- Left Column: Brand Lockup & Messaging -->
+<g transform="translate(64, 62)">
+  <rect width="76" height="76" rx="18" fill="#171E2E" stroke="#2B3550" stroke-width="1.5" filter="url(#sm-shadow)"/>
+  <g transform="translate(2, 2) scale(0.6667)">
+    <g transform="translate(0,0) translate(54,54) scale(0.900) translate(-54,-54)">
+  <path d="M50 20L83 36L50 52L17 36Z" fill="#3B82F6"/>
+  <path d="M30 42.5V54.5C30 62 70 62 70 54.5V42.5L50 52Z" fill="#60A5FA"/>
+  <path d="M83 36V56" stroke="#FBBF24" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+  <circle cx="83" cy="58.5" r="3.4" fill="#FBBF24"/>
+  <circle cx="67.5" cy="68.5" r="22.5" fill="#0000004D"/>
+  <circle cx="66.5" cy="66.5" r="19.5" fill="#0A4396"/>
+  <circle cx="66.5" cy="66.5" r="16" stroke="#E6ECF8" stroke-width="1.8" fill="none" opacity="0.9"/>
+  <path d="M66.5 50.5A16 16 0 1 1 50.5 66.5" stroke="#FBBF24" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+  <path d="M66.5 66.5L74.5 70.5" stroke="#E6ECF8" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+  <path d="M66.5 66.5V54.5" stroke="#FBBF24" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+  <circle cx="66.5" cy="66.5" r="2.4" fill="#E6ECF8"/>
+</g>
+  </g>
+  <text x="96" y="49" font-family="Segoe UI, Inter, -apple-system, Roboto, sans-serif" font-size="30" font-weight="800" letter-spacing="-0.6" fill="#F1F5FD">Study Companion</text>
+</g>
+
+<text x="64" y="218" font-family="Segoe UI, Inter, -apple-system, Roboto, sans-serif" font-size="46" font-weight="800" letter-spacing="-1.2" fill="#F1F5FD">Turn Notes into</text>
+<text x="64" y="272" font-family="Segoe UI, Inter, -apple-system, Roboto, sans-serif" font-size="46" font-weight="800" letter-spacing="-1.2" fill="#A9C7FF">Active Mastery</text>
+
+<text x="64" y="324" font-family="Segoe UI, Inter, -apple-system, Roboto, sans-serif" font-size="19" font-weight="400" fill="#B5C0D6">Scan pages, generate smart quizzes &amp; flashcards,</text>
+<text x="64" y="352" font-family="Segoe UI, Inter, -apple-system, Roboto, sans-serif" font-size="19" font-weight="400" fill="#B5C0D6">and study with a privacy-first AI coach.</text>
+
+<!-- Highlight Pills -->
+<g transform="translate(64, 392)" font-family="Segoe UI, Inter, -apple-system, Roboto, sans-serif" font-size="14" font-weight="600">
+  <rect x="0" y="0" width="166" height="38" rx="19" fill="#1B2844" stroke="#2E4370" stroke-width="1.2"/>
+  <circle cx="20" cy="19" r="4.5" fill="#FBBF24"/>
+  <text x="33" y="24" fill="#DCE8FF">Offline &amp; Cloud AI</text>
+
+  <rect x="178" y="0" width="150" height="38" rx="19" fill="#1B2844" stroke="#2E4370" stroke-width="1.2"/>
+  <circle cx="198" cy="19" r="4.5" fill="#A9C7FF"/>
+  <text x="211" y="24" fill="#DCE8FF">Multi-Page OCR</text>
+
+  <rect x="340" y="0" width="170" height="38" rx="19" fill="#1B2844" stroke="#2E4370" stroke-width="1.2"/>
+  <circle cx="360" cy="19" r="4.5" fill="#6EE7A6"/>
+  <text x="373" y="24" fill="#DCE8FF">Spaced Repetition</text>
+</g>
+
+<!-- Right Column: Stylized Layered App Study Cards -->
+<g transform="translate(632, 66)">
+  <!-- Back floating card -->
+  <g transform="rotate(6 165 180)" filter="url(#sm-shadow)">
+    <rect x="28" y="24" width="276" height="310" rx="26" fill="#141B29" stroke="#2B3550" stroke-width="1.2"/>
+  </g>
+
+  <!-- Main Study Card -->
+  <g filter="url(#shadow)">
+    <rect x="0" y="16" width="308" height="334" rx="26" fill="#171E2E" stroke="#2B3550" stroke-width="1.5"/>
+    <!-- Card header -->
+    <rect x="24" y="42" width="104" height="26" rx="13" fill="#0E2E20"/>
+    <text x="76" y="60" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, Roboto, sans-serif" font-size="12" font-weight="700" fill="#6EE7A6">AI Coach Ready</text>
+    <circle cx="272" cy="55" r="14" fill="#253049"/>
+    <path d="M266 55L270 59L278 51" stroke="#A9C7FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+    <text x="24" y="106" font-family="Segoe UI, Inter, -apple-system, Roboto, sans-serif" font-size="21" font-weight="700" fill="#F1F5FD">Neural Networks</text>
+    <text x="24" y="130" font-family="Segoe UI, Inter, -apple-system, Roboto, sans-serif" font-size="13.5" fill="#8FA0C0">6 Study Lenses  ·  12 Flashcards</text>
+
+    <!-- Mastery progress bar -->
+    <text x="24" y="168" font-family="Segoe UI, Inter, -apple-system, Roboto, sans-serif" font-size="12.5" font-weight="600" fill="#8FA0C0">Mastery Progress</text>
+    <text x="284" y="168" text-anchor="end" font-family="Segoe UI, Inter, -apple-system, Roboto, sans-serif" font-size="12.5" font-weight="700" fill="#A9C7FF">84%</text>
+    <rect x="24" y="178" width="260" height="9" rx="4.5" fill="#253049"/>
+    <rect x="24" y="178" width="218" height="9" rx="4.5" fill="#A9C7FF"/>
+
+    <!-- Mini action rows -->
+    <g transform="translate(24, 210)">
+      <rect width="260" height="46" rx="14" fill="#1D263B" stroke="#2B3550" stroke-width="1"/>
+      <circle cx="24" cy="23" r="11" fill="#0A4396"/>
+      <path d="M20 23L23 26L28 20" stroke="#A9C7FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <text x="46" y="28" font-family="Segoe UI, Inter, -apple-system, Roboto, sans-serif" font-size="14" font-weight="600" fill="#F1F5FD">Practice Quiz Generated</text>
+    </g>
+    <g transform="translate(24, 268)">
+      <rect width="260" height="46" rx="14" fill="#1D263B" stroke="#2B3550" stroke-width="1"/>
+      <circle cx="24" cy="23" r="11" fill="#4A3107"/>
+      <circle cx="24" cy="23" r="4.5" fill="#FBBF24"/>
+      <text x="46" y="28" font-family="Segoe UI, Inter, -apple-system, Roboto, sans-serif" font-size="14" font-weight="600" fill="#F1F5FD">Daily Review Queue</text>
+      <text x="244" y="28" text-anchor="end" font-family="Segoe UI, Inter, -apple-system, Roboto, sans-serif" font-size="12.5" font-weight="700" fill="#FBBF24">5 due</text>
+    </g>
+  </g>
+
+  <!-- Floating Streak badge -->
+  <g transform="translate(198, -14)" filter="url(#sm-shadow)">
+    <rect width="126" height="40" rx="20" fill="#2B1F12" stroke="#FBBF24" stroke-width="1.3"/>
+    <circle cx="22" cy="20" r="6" fill="#FBBF24"/>
+    <text x="36" y="25" font-family="Segoe UI, Inter, -apple-system, Roboto, sans-serif" font-size="13.5" font-weight="700" fill="#FFD166">14d Streak</text>
+  </g>
+</g>
+</svg>

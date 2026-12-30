@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 500" width="1024" height="500" role="img" aria-label="Mockup Master feature graphic (dark)">
+  <defs>
+    <linearGradient id="fgBg" x1="0" y1="0" x2="1024" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="55%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#091A18"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="780" cy="210" r="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="140" cy="420" r="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#60A5FA" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mmLeft" x1="35" y1="34" x2="54" y2="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+    <linearGradient id="mmRight" x1="54" y1="34" x2="73" y2="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#020617" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="1024" height="500" fill="url(#fgBg)"/>
+  <rect width="1024" height="500" fill="url(#glow1)"/>
+  <rect width="1024" height="500" fill="url(#glow2)"/>
+
+
+  <g transform="scale(1.0000, 1.0000)">
+    <!-- Left Column: Brand + Value Proposition -->
+    <g transform="translate(64, 72)">
+      <!-- App Icon Chip -->
+      <rect x="0" y="0" width="64" height="64" rx="16" fill="#1E293B" stroke="rgba(148,163,184,0.22)" stroke-width="1.5"/>
+      <g transform="translate(0,0) scale(0.5926)">
+        <g transform="translate(54,54) scale(1.06) translate(-54,-54)">
+    <path d="M 35,72 L 35,46 C 35,36 45,34 51,40 L 54,44 L 46,52 C 40,58 35,55 35,72 Z" fill="none" stroke="url(#mmLeft)" stroke-width="9.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 73,72 L 73,46 C 73,36 63,34 57,40 L 54,44 L 62,52 C 68,58 73,55 73,72 Z" fill="none" stroke="url(#mmRight)" stroke-width="9.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="54" cy="44" r="5" fill="#FFFFFF"/>
+    <circle cx="54" cy="44" r="2.5" fill="#0F172A"/>
+  </g>
+      </g>
+
+      <!-- Eyebrow pill -->
+      <rect x="82" y="16" width="212" height="32" rx="16" fill="rgba(52,211,153,0.13)" stroke="rgba(52,211,153,0.38)" stroke-width="1.2"/>
+      <circle cx="101" cy="32" r="4" fill="#34D399"/>
+      <text x="114" y="37" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="12.5" font-weight="700" letter-spacing="0.6" fill="#34D399">ANDROID DEV UTILITY</text>
+
+      <!-- Headline -->
+      <text x="0" y="138" font-family="'Inter','Segoe UI',system-ui,-apple-system,sans-serif" font-size="56" font-weight="800" letter-spacing="-1.8" fill="#F8FAFC">Mockup<tspan fill="#34D399">Master</tspan></text>
+
+      <!-- Tagline -->
+      <text x="0" y="182" font-family="'Inter','Segoe UI',system-ui,-apple-system,sans-serif" font-size="22" font-weight="600" fill="#F8FAFC" opacity="0.9">Realistic test data in seconds.</text>
+      <text x="0" y="214" font-family="'Inter','Segoe UI',system-ui,-apple-system,sans-serif" font-size="16" font-weight="400" fill="#94A3B8">Populate Contacts, SMS, and Call Logs on emulators</text>
+      <text x="0" y="238" font-family="'Inter','Segoe UI',system-ui,-apple-system,sans-serif" font-size="16" font-weight="400" fill="#94A3B8">and devices — via Material 3 UI or Headless ADB CLI.</text>
+
+      <!-- Feature chips -->
+      <g transform="translate(0, 274)">
+        <rect x="0" y="0" width="128" height="34" rx="17" fill="rgba(15,23,42,0.65)" stroke="#334155" stroke-width="1"/>
+        <text x="64" y="22" text-anchor="middle" font-family="'Inter','Segoe UI',system-ui,-apple-system,sans-serif" font-size="13" font-weight="600" fill="#E2E8F0">100% On-Device</text>
+
+        <rect x="138" y="0" width="104" height="34" rx="17" fill="rgba(15,23,42,0.65)" stroke="#334155" stroke-width="1"/>
+        <text x="190" y="22" text-anchor="middle" font-family="'Inter','Segoe UI',system-ui,-apple-system,sans-serif" font-size="13" font-weight="600" fill="#E2E8F0">ADB CLI</text>
+
+        <rect x="252" y="0" width="118" height="34" rx="17" fill="rgba(15,23,42,0.65)" stroke="#334155" stroke-width="1"/>
+        <text x="311" y="22" text-anchor="middle" font-family="'Inter','Segoe UI',system-ui,-apple-system,sans-serif" font-size="13" font-weight="600" fill="#E2E8F0">JSON/CSV/XML</text>
+
+        <rect x="380" y="0" width="110" height="34" rx="17" fill="rgba(15,23,42,0.65)" stroke="#334155" stroke-width="1"/>
+        <text x="435" y="22" text-anchor="middle" font-family="'Inter','Segoe UI',system-ui,-apple-system,sans-serif" font-size="13" font-weight="600" fill="#E2E8F0">Safe Cleanup</text>
+      </g>
+    </g>
+
+    <!-- Right Column: Stylized Live Mockup & CLI Cards -->
+    <g transform="translate(612, 66)">
+      <!-- Main Dataset Card -->
+      <rect x="0" y="0" width="348" height="232" rx="20" fill="rgba(30,41,59,0.88)" stroke="rgba(148,163,184,0.22)" stroke-width="1.5" filter="url(#cardShadow)"/>
+      <text x="24" y="34" font-family="'Inter','Segoe UI',system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" letter-spacing="0.8" fill="#94A3B8">GENERATED DATASET</text>
+      <circle cx="318" cy="29" r="5" fill="#34D399"/>
+
+      <!-- Row 1: Contacts -->
+      <rect x="22" y="52" width="304" height="46" rx="12" fill="#0F172A"/>
+      <circle cx="48" cy="75" r="14" fill="#60A5FA" fill-opacity="0.16"/>
+      <text x="48" y="80" text-anchor="middle" font-family="'Inter','Segoe UI',system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#60A5FA">C</text>
+      <text x="74" y="72" font-family="'Inter','Segoe UI',system-ui,-apple-system,sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">Contacts</text>
+      <text x="74" y="89" font-family="'Inter','Segoe UI',system-ui,-apple-system,sans-serif" font-size="11.5" fill="#94A3B8">Names, phones, emails &amp; avatars</text>
+      <text x="308" y="80" text-anchor="end" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="13.5" font-weight="700" fill="#34D399">+250</text>
+
+      <!-- Row 2: SMS -->
+      <rect x="22" y="108" width="304" height="46" rx="12" fill="#0F172A"/>
+      <circle cx="48" cy="131" r="14" fill="#34D399" fill-opacity="0.16"/>
+      <text x="48" y="136" text-anchor="middle" font-family="'Inter','Segoe UI',system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#34D399">S</text>
+      <text x="74" y="128" font-family="'Inter','Segoe UI',system-ui,-apple-system,sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">SMS &amp; MMS Threads</text>
+      <text x="74" y="145" font-family="'Inter','Segoe UI',system-ui,-apple-system,sans-serif" font-size="11.5" fill="#94A3B8">OTPs, alerts, custom timestamps</text>
+      <text x="308" y="136" text-anchor="end" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="13.5" font-weight="700" fill="#34D399">+500</text>
+
+      <!-- Row 3: Call Logs -->
+      <rect x="22" y="164" width="304" height="46" rx="12" fill="#0F172A"/>
+      <circle cx="48" cy="187" r="14" fill="#818CF8" fill-opacity="0.18"/>
+      <text x="48" y="192" text-anchor="middle" font-family="'Inter','Segoe UI',system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#818CF8">L</text>
+      <text x="74" y="184" font-family="'Inter','Segoe UI',system-ui,-apple-system,sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">Call History</text>
+      <text x="74" y="201" font-family="'Inter','Segoe UI',system-ui,-apple-system,sans-serif" font-size="11.5" fill="#94A3B8">Incoming, outgoing, missed, VoIP</text>
+      <text x="308" y="192" text-anchor="end" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="13.5" font-weight="700" fill="#34D399">+120</text>
+
+      <!-- Floating ADB Terminal Card -->
+      <rect x="0" y="252" width="348" height="114" rx="18" fill="#020617" stroke="rgba(52,211,153,0.3)" stroke-width="1.5" filter="url(#cardShadow)"/>
+      <circle cx="24" cy="274" r="4.5" fill="#F87171"/>
+      <circle cx="40" cy="274" r="4.5" fill="#FBBF24"/>
+      <circle cx="56" cy="274" r="4.5" fill="#34D399"/>
+      <text x="74" y="278" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="11" fill="#94A3B8">adb-cli — headless seed</text>
+      <text x="20" y="308" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="12.5" fill="#34D399">$ <tspan fill="#E2E8F0">am broadcast --es cmd generate</tspan></text>
+      <text x="36" y="328" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="12" fill="#93C5FD">--es target contacts --ei count 50</text>
+      <text x="20" y="350" font-family="'JetBrains Mono','Cascadia Code','Consolas',monospace" font-size="12" fill="#34D399">{"status":"SUCCESS","credits":4950}</text>
+    </g>
+
+    <!-- Bottom subtle brand bar -->
+    <rect x="0" y="494" width="1024" height="6" fill="url(#mmLeft)"/>
+    <rect x="512" y="494" width="512" height="6" fill="url(#mmRight)"/>
+  </g>
+</svg>

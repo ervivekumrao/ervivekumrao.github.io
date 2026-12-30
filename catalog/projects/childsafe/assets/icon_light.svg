@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Child Safe Logo Light">
+  <rect width="512" height="512" fill="#FCC419"/>
+  <g transform="translate(256 256) scale(0.92) translate(-256 -256)">
+    
+    <!-- Ears -->
+    <ellipse cx="122" cy="130" rx="58" ry="52" transform="rotate(-38 122 130)" fill="#18181B"/>
+    <ellipse cx="364" cy="116" rx="56" ry="50" transform="rotate(32 364 116)" fill="#18181B"/>
+    <!-- Head -->
+    <ellipse cx="242" cy="206" rx="148" ry="128" fill="#FFFFFF"/>
+    <!-- Eye patches -->
+    <ellipse cx="182" cy="184" rx="41" ry="50" transform="rotate(24 182 184)" fill="#18181B"/>
+    <ellipse cx="292" cy="184" rx="41" ry="50" transform="rotate(-24 292 184)" fill="#18181B"/>
+    <!-- Eye highlights / glint -->
+    <circle cx="204" cy="170" r="14.5" fill="#FFFFFF"/>
+    <circle cx="272" cy="170" r="14.5" fill="#FFFFFF"/>
+    <!-- Nose -->
+    <path d="M200 245 C197 232 281 232 278 245 C275 264 252 279 239 279 C226 279 203 264 200 245 Z" fill="#18181B"/>
+    <!-- Smile -->
+    <path d="M200 293 C218 313 260 313 276 293" fill="none" stroke="#18181B" stroke-width="15" stroke-linecap="round"/>
+    <!-- Waving arm / body swoop -->
+    <path d="M98 292
+             C120 264 152 280 184 316
+             C214 350 250 364 292 344
+             C326 327 360 288 386 228
+             C398 200 426 196 440 214
+             C454 233 446 272 420 318
+             C382 384 316 432 224 434
+             C122 436 66 404 66 350
+             C66 326 78 310 98 292 Z"
+          fill="#18181B"/>
+  
+  </g>
+</svg>

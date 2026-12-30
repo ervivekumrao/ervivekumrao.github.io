@@ -1,6 +1,7 @@
 """HTML Page, Component, and Project Rendering Logic."""
 from __future__ import annotations
 import base64
+import hashlib
 import json
 import re
 import shutil
@@ -87,7 +88,7 @@ class Site:
     ) -> str:
         s = self.cfg
         icon_href = icon_url if icon_url else self.url("favicon.svg")
-        icon_type = "image/svg+xml" if icon_href.endswith(".svg") else "image/png"
+        icon_type = "image/svg+xml" if icon_href.split("?", 1)[0].endswith(".svg") else "image/png"
 
         theme_toggle_btn = """
       <button id="theme-toggle" class="theme-switch" aria-label="Toggle dark/light theme" type="button">
@@ -119,6 +120,15 @@ class Site:
             pid = project_info["id"]
             main_title = project_info["title"]
             p_icon = project_info.get("icon_url") or self.url("favicon.svg")
+            p_icon_dark = project_info.get("icon_dark_url")
+            p_icon_light = project_info.get("icon_light_url")
+            if p_icon_dark and p_icon_light and p_icon_dark != p_icon_light:
+                p_icon_html = (
+                    f"<img class='theme-dark-only' src='{p_icon_dark}' alt='{esc(main_title)} icon'>"
+                    f"<img class='theme-light-only' src='{p_icon_light}' alt='{esc(main_title)} icon'>"
+                )
+            else:
+                p_icon_html = f"<img src='{p_icon}' alt='{esc(main_title)} icon'>"
             ver_str = project_info.get("version", "")
             kind = project_info.get("kind", "app")
             has_shots = project_info.get("has_screenshots", False)
@@ -152,7 +162,7 @@ class Site:
   <div class="header-inner">
     <div class="header-left">
       <a href="{base_proj}" class="project-brand">
-        <div class="project-header-icon"><img src="{p_icon}" alt="{esc(main_title)} icon"></div>
+        <div class="project-header-icon">{p_icon_html}</div>
         <div class="project-header-text">
           <span class="project-header-title">{esc(main_title)}</span>
         </div>
@@ -185,7 +195,7 @@ class Site:
             footer_html = f"""<footer class="site-footer project-footer">
   <div class="footer-inner">
     <div class="footer-brand">
-      <div class="proj-footer-icon"><img src="{p_icon}" alt="{esc(main_title)} icon"></div>
+      <div class="proj-footer-icon">{p_icon_html}</div>
       <div>
         <strong>{esc(main_title)}</strong> &bull; {esc(project_info.get('cat_badge', ''))}
         <div class="footer-tagline">{esc(project_info.get('tagline', ''))}</div>
@@ -680,6 +690,16 @@ def render_download(_site: Site, p: dict, versions: list[dict], root: Optional[P
     return "".join(h)
 
 
+def _asset_url(site: Site, pid: str, name: str, assets_dir: Path) -> str:
+    """Builds a project asset URL with a short content hash for cache busting."""
+    url = site.url(f"{pid}/assets/{name}")
+    asset_path = assets_dir / name
+    if asset_path.is_file():
+        digest = hashlib.sha256(asset_path.read_bytes()).hexdigest()[:8]
+        return f"{url}?v={digest}"
+    return url
+
+
 def render_project(site: Site, p: dict, versions: list[dict], root: Path):
     """Renders a complete project detail page (index.html, license/index.html, privacy/index.html)."""
     kind = p.get("type", "app")
@@ -702,12 +722,16 @@ def render_project(site: Site, p: dict, versions: list[dict], root: Path):
     icon_light = p.get("icon_light") or ("icon_light.svg" if (assets_dir / "icon_light.svg").exists() else None)
 
     tab_icon_url = ""
+    icon_dark_url = ""
+    icon_light_url = ""
     icon_hdr = ""
 
     if icon_dark and icon_light and icon_dark != icon_light:
-        dark_url = site.url(f"{pid}/assets/{icon_dark}")
-        light_url = site.url(f"{pid}/assets/{icon_light}")
+        dark_url = _asset_url(site, pid, icon_dark, assets_dir)
+        light_url = _asset_url(site, pid, icon_light, assets_dir)
         tab_icon_url = dark_url
+        icon_dark_url = dark_url
+        icon_light_url = light_url
         icon_hdr = f"""
 <img class='proj-icon-img theme-dark-only' src='{dark_url}' alt='{esc(main_title)} icon'>
 <img class='proj-icon-img theme-light-only' src='{light_url}' alt='{esc(main_title)} icon'>
@@ -752,21 +776,21 @@ def render_project(site: Site, p: dict, versions: list[dict], root: Path):
     version_badge = ""
     visibility_badge = "<span class='app-badge-open'>Open Source</span>" if p.get("visibility") == "public" else ""
 
-    banner_dark = p.get("banner_dark") or p.get("banner") or p.get("banner_image")
-    banner_light = p.get("banner_light") or p.get("banner") or p.get("banner_image")
+    banner_dark = p.get("banner_dark") or p.get("banner") or p.get("banner_image") or ("banner_dark.svg" if (assets_dir / "banner_dark.svg").exists() else None)
+    banner_light = p.get("banner_light") or p.get("banner") or p.get("banner_image") or ("banner_light.svg" if (assets_dir / "banner_light.svg").exists() else None)
 
     hero_banner_html = ""
     if banner_dark and banner_light and banner_dark != banner_light:
         hero_banner_html = f"""
   <div class="proj-hero-banner-wrap" style="margin:1.5rem 0 1.25rem 0;border-radius:14px;overflow:hidden;border:1px solid var(--card-border)">
-    <img src="{site.url(f'{pid}/assets/{banner_dark}')}" class="theme-dark-only" alt="{esc(main_title)} Banner" style="width:100%;height:auto;display:block">
-    <img src="{site.url(f'{pid}/assets/{banner_light}')}" class="theme-light-only" alt="{esc(main_title)} Banner" style="width:100%;height:auto;display:block">
+    <img src="{_asset_url(site, pid, banner_dark, assets_dir)}" class="theme-dark-only" alt="{esc(main_title)} Banner" style="width:100%;height:auto;display:block">
+    <img src="{_asset_url(site, pid, banner_light, assets_dir)}" class="theme-light-only" alt="{esc(main_title)} Banner" style="width:100%;height:auto;display:block">
   </div>
 """
     elif banner_dark:
         hero_banner_html = f"""
   <div class="proj-hero-banner-wrap" style="margin:1.5rem 0 1.25rem 0;border-radius:14px;overflow:hidden;border:1px solid var(--card-border)">
-    <img src="{site.url(f'{pid}/assets/{banner_dark}')}" alt="{esc(main_title)} Banner" style="width:100%;height:auto;display:block">
+    <img src="{_asset_url(site, pid, banner_dark, assets_dir)}" alt="{esc(main_title)} Banner" style="width:100%;height:auto;display:block">
   </div>
 """
 
@@ -875,6 +899,8 @@ def render_project(site: Site, p: dict, versions: list[dict], root: Path):
         "id": pid,
         "title": main_title,
         "icon_url": tab_icon_url,
+        "icon_dark_url": icon_dark_url,
+        "icon_light_url": icon_light_url,
         "version": f"v{versions[0]['version_name']}" if versions else "",
         "kind": kind,
         "has_screenshots": bool(screenshots),

@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="500" viewBox="0 0 1024 500" role="img" aria-label="App Manager Feature Graphic">
+  <defs>
+    <linearGradient id="fg-light-bg" x1="0" y1="0" x2="1024" y2="500" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#F7FCFB"/><stop offset="55%" stop-color="#E7F4F2"/><stop offset="100%" stop-color="#D2ECE7"/></linearGradient>
+    <radialGradient id="fg-light-glow" cx="78%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#00606B" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#00606B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fg-light-glow2" cx="12%" cy="15%" r="38%">
+      <stop offset="0%" stop-color="#A7FFEB" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#00606B" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="fg-light-icon-clip"><rect x="678" y="128" width="244" height="244" rx="54"/></clipPath>
+    <filter id="fg-light-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#003839" flood-opacity="0.18"/>
+    </filter>
+    <filter id="fg-light-chip-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#003839" flood-opacity="0.12"/>
+    </filter>
+    <linearGradient id="fg-light-bg" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+    <stop offset="0%" stop-color="#F2F9F7"/>
+    <stop offset="100%" stop-color="#D6EFEA"/>
+  </linearGradient>
+    
+    <linearGradient id="fg-light-shield" x1="22" y1="16" x2="86" y2="94" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#A7FFEB"/><stop offset="50%" stop-color="#26A69A"/><stop offset="100%" stop-color="#003839"/></linearGradient>
+    <linearGradient id="fg-light-m1" x1="40" y1="35.5" x2="51.5" y2="47" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#B2DFDB"/><stop offset="100%" stop-color="#26A69A"/></linearGradient>
+    <linearGradient id="fg-light-m2" x1="60" y1="35.5" x2="71.5" y2="47" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#80CBC4"/><stop offset="100%" stop-color="#00897B"/></linearGradient>
+    <linearGradient id="fg-light-m3" x1="40" y1="55.5" x2="51.5" y2="67" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#26A69A"/><stop offset="100%" stop-color="#005B5C"/></linearGradient>
+    <linearGradient id="fg-light-m4" x1="60" y1="55.5" x2="71.5" y2="67" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#00796B"/><stop offset="100%" stop-color="#002D30"/></linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1024" height="500" fill="url(#fg-light-bg)"/>
+  <line x1="0" y1="0" x2="0" y2="500" stroke="#00606B" stroke-opacity="0.06" stroke-width="1"/><line x1="64" y1="0" x2="64" y2="500" stroke="#00606B" stroke-opacity="0.06" stroke-width="1"/><line x1="128" y1="0" x2="128" y2="500" stroke="#00606B" stroke-opacity="0.06" stroke-width="1"/><line x1="192" y1="0" x2="192" y2="500" stroke="#00606B" stroke-opacity="0.06" stroke-width="1"/><line x1="256" y1="0" x2="256" y2="500" stroke="#00606B" stroke-opacity="0.06" stroke-width="1"/><line x1="320" y1="0" x2="320" y2="500" stroke="#00606B" stroke-opacity="0.06" stroke-width="1"/><line x1="384" y1="0" x2="384" y2="500" stroke="#00606B" stroke-opacity="0.06" stroke-width="1"/><line x1="448" y1="0" x2="448" y2="500" stroke="#00606B" stroke-opacity="0.06" stroke-width="1"/><line x1="512" y1="0" x2="512" y2="500" stroke="#00606B" stroke-opacity="0.06" stroke-width="1"/><line x1="576" y1="0" x2="576" y2="500" stroke="#00606B" stroke-opacity="0.06" stroke-width="1"/><line x1="640" y1="0" x2="640" y2="500" stroke="#00606B" stroke-opacity="0.06" stroke-width="1"/><line x1="704" y1="0" x2="704" y2="500" stroke="#00606B" stroke-opacity="0.06" stroke-width="1"/><line x1="768" y1="0" x2="768" y2="500" stroke="#00606B" stroke-opacity="0.06" stroke-width="1"/><line x1="832" y1="0" x2="832" y2="500" stroke="#00606B" stroke-opacity="0.06" stroke-width="1"/><line x1="896" y1="0" x2="896" y2="500" stroke="#00606B" stroke-opacity="0.06" stroke-width="1"/><line x1="960" y1="0" x2="960" y2="500" stroke="#00606B" stroke-opacity="0.06" stroke-width="1"/><line x1="1024" y1="0" x2="1024" y2="500" stroke="#00606B" stroke-opacity="0.06" stroke-width="1"/><line x1="0" y1="0" x2="1024" y2="0" stroke="#00606B" stroke-opacity="0.06" stroke-width="1"/><line x1="0" y1="64" x2="1024" y2="64" stroke="#00606B" stroke-opacity="0.06" stroke-width="1"/><line x1="0" y1="128" x2="1024" y2="128" stroke="#00606B" stroke-opacity="0.06" stroke-width="1"/><line x1="0" y1="192" x2="1024" y2="192" stroke="#00606B" stroke-opacity="0.06" stroke-width="1"/><line x1="0" y1="256" x2="1024" y2="256" stroke="#00606B" stroke-opacity="0.06" stroke-width="1"/><line x1="0" y1="320" x2="1024" y2="320" stroke="#00606B" stroke-opacity="0.06" stroke-width="1"/><line x1="0" y1="384" x2="1024" y2="384" stroke="#00606B" stroke-opacity="0.06" stroke-width="1"/><line x1="0" y1="448" x2="1024" y2="448" stroke="#00606B" stroke-opacity="0.06" stroke-width="1"/>
+  <rect width="1024" height="500" fill="url(#fg-light-glow)"/>
+  <rect width="1024" height="500" fill="url(#fg-light-glow2)"/>
+
+  <!-- Decorative concentric rings behind hero icon -->
+  <circle cx="800" cy="250" r="185" fill="none" stroke="#00606B" stroke-opacity="0.12" stroke-width="1.5"/>
+  <circle cx="800" cy="250" r="230" fill="none" stroke="#00606B" stroke-opacity="0.07" stroke-width="1" stroke-dasharray="6 8"/>
+
+  <!-- Left Content Column -->
+  <g transform="translate(64 88)">
+    <!-- Pill badge -->
+    <rect x="0" y="0" width="218" height="32" rx="16" fill="rgba(176,241,188,0.65)" stroke="rgba(43,106,63,0.32)" stroke-width="1"/>
+    <circle cx="18" cy="16" r="4.5" fill="#2B6A3F"/>
+    <text x="30" y="20.5" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#124A25">ANDROID DEVICE OWNER</text>
+
+    <!-- Title -->
+    <text x="0" y="108" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif" font-size="68" font-weight="800" letter-spacing="-1.8" fill="#0C2325">App Manager</text>
+
+    <!-- Tagline -->
+    <text x="2" y="150" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif" font-size="25" font-weight="600" fill="#00606B">Freeze Bloatware. Enforce Policies.</text>
+
+    <!-- Subtitle -->
+    <text x="2" y="196" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif" font-size="18" font-weight="400" fill="#334B4F">Local, offline Android device governance with app hiding,</text>
+    <text x="2" y="222" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif" font-size="18" font-weight="400" fill="#334B4F">camera locks, user restrictions, and instant recovery.</text>
+
+    <!-- Benefit Pills -->
+    <g transform="translate(0 258)">
+      <rect x="0" y="0" width="128" height="34" rx="10" fill="rgba(0,96,107,0.09)" stroke="rgba(0,96,107,0.2)" stroke-width="1"/>
+      <text x="64" y="22" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif" font-size="13" font-weight="700" fill="#004F57">100% Offline</text>
+
+      <rect x="140" y="0" width="136" height="34" rx="10" fill="rgba(0,96,107,0.09)" stroke="rgba(0,96,107,0.2)" stroke-width="1"/>
+      <text x="208" y="22" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif" font-size="13" font-weight="700" fill="#004F57">Hide &amp; Unfreeze</text>
+
+      <rect x="288" y="0" width="142" height="34" rx="10" fill="rgba(0,96,107,0.09)" stroke="rgba(0,96,107,0.2)" stroke-width="1"/>
+      <text x="359" y="22" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif" font-size="13" font-weight="700" fill="#004F57">English &amp; Hindi</text>
+    </g>
+  </g>
+
+  <!-- Right Hero Icon Card -->
+  <g filter="url(#fg-light-shadow)">
+    <g clip-path="url(#fg-light-icon-clip)">
+      <rect x="678" y="128" width="244" height="244" fill="url(#fg-light-bg)"/>
+      <circle cx="800" cy="250" r="90" fill="none" stroke="rgba(0,77,64,0.14)" stroke-width="3"/>
+    </g>
+    <rect x="678" y="128" width="244" height="244" rx="54" fill="none" stroke="rgba(0,96,107,0.14)" stroke-width="2"/>
+    <g transform="translate(708 158) scale(1.7)">
+    <path d="M54 16L86 29v26c0 23-32 39-32 39S22 78 22 55V29z" fill="none" stroke="url(#fg-light-shield)" stroke-width="6" stroke-linejoin="round"/>
+    <rect x="36.5" y="35.5" width="15" height="15" rx="3.5" fill="url(#fg-light-m1)"/>
+    <rect x="56.5" y="35.5" width="15" height="15" rx="3.5" fill="url(#fg-light-m2)"/>
+    <rect x="36.5" y="55.5" width="15" height="15" rx="3.5" fill="url(#fg-light-m3)"/>
+    <rect x="56.5" y="55.5" width="15" height="15" rx="3.5" fill="url(#fg-light-m4)"/>
+  </g>
+  </g>
+
+  <!-- Floating Status Chip Top-Left of Hero -->
+  <g filter="url(#fg-light-chip-shadow)" transform="translate(626 98)">
+    <rect width="138" height="38" rx="19" fill="rgba(255,255,255,0.94)" stroke="rgba(0,96,107,0.18)" stroke-width="1.2"/>
+    <circle cx="20" cy="19" r="4.5" fill="#2B6A3F"/>
+    <text x="32" y="23.5" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif" font-size="13" font-weight="700" fill="#132D30">Device Owner</text>
+  </g>
+
+  <!-- Floating Status Chip Bottom-Right of Hero -->
+  <g filter="url(#fg-light-chip-shadow)" transform="translate(808 364)">
+    <rect width="148" height="38" rx="19" fill="rgba(255,255,255,0.94)" stroke="rgba(0,96,107,0.18)" stroke-width="1.2"/>
+    <circle cx="20" cy="19" r="4.5" fill="#00606B"/>
+    <text x="32" y="23.5" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif" font-size="13" font-weight="700" fill="#132D30">Policy Enforced</text>
+  </g>
+
+  <!-- Subtle bottom accent bar -->
+  <rect x="0" y="494" width="1024" height="6" fill="#00606B" fill-opacity="0.85"/>
+  <!-- Left card backing highlight (ultra-subtle framing) -->
+  <rect x="24" y="24" width="976" height="452" rx="28" fill="none" stroke="rgba(255,255,255,0.62)" stroke-width="1"/>
+</svg>
