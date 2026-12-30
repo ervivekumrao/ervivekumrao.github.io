@@ -1313,11 +1313,76 @@ section[id], div[id] {
   box-shadow: var(--card-shadow);
 }
 
+.qr.qr-image {
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
 .qr svg {
   max-width: 220px;
   height: auto;
   display: block;
 }
+
+.qr img {
+  max-width: 260px;
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 14px;
+}
+
+.qr-details {
+  width: 100%;
+  max-width: 780px;
+  margin-top: 0.75rem;
+  text-align: left;
+}
+
+.qr-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--acc);
+  font-size: 0.88rem;
+  display: inline-block;
+}
+
+.qr-code-block {
+  margin: 0.75rem 0 0 0;
+}
+
+.qr-code-block .code-header {
+  gap: 0.75rem;
+}
+
+.qr-code-block .code-header-dots {
+  margin-right: auto;
+}
+
+.qr-code-block pre {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #e2e8f0;
+  font-size: 0.8rem;
+  line-height: 1.65;
+  padding: 1rem 1.2rem;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.qr-code-block code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.hl-json-key { color: #93c5fd; }
+.hl-json-str { color: #86efac; }
 
 .install-card {
   background: var(--tag-bg);
@@ -1819,6 +1884,7 @@ main p,main li{line-height:1.75}
 #details .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 3rem}
 #details .card,#details .card:hover{background:transparent!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0;box-shadow:none!important;transform:none;padding:1.5rem 0}
 #details .card img{height:150px!important}
+#details .card img.feature-shot{height:260px!important;width:auto!important;max-width:100%;margin:0 auto 1rem auto;display:block;border-radius:12px;border:1px solid var(--card-border);box-shadow:var(--card-shadow);cursor:zoom-in}
 #details table{display:block;overflow-x:auto;font-size:.95rem}
 .shots-scroll img{max-height:340px;width:auto}
 

@@ -552,7 +552,7 @@ class Site:
 </body></html>"""
 
 
-def render_download(_site: Site, p: dict, versions: list[dict]) -> str:
+def render_download(_site: Site, p: dict, versions: list[dict], root: Optional[Path] = None) -> str:
     """Renders the build version, binary checksums, and DPM provisioning QR code for app pages."""
     if not versions:
         ver = p.get("version")
@@ -617,12 +617,28 @@ def render_download(_site: Site, p: dict, versions: list[dict]) -> str:
 
     do = p.get("device_owner", {})
     if do.get("enabled") and do.get("admin_component"):
-        payload = json.dumps(enrollment_payload(p, m), separators=(",", ":"))
-        qr_svg_html = ""
-        if segno:
-            qr = segno.make(payload, error="l")
+        payload_dict = enrollment_payload(p, m)
+        payload = json.dumps(payload_dict, indent=2)
+        payload_html = re.sub(
+            r'(&quot;[^&]*?&quot;)(\s*:)',
+            r'<span class="hl-json-key">\1</span>\2',
+            esc(payload),
+        )
+        payload_html = re.sub(
+            r'(:\s*)(&quot;[^&]*?&quot;)',
+            r'\1<span class="hl-json-str">\2</span>',
+            payload_html,
+        )
+        qr_html = ""
+        qr_image = do.get("qr_image")
+        if qr_image and root and (root / "assets" / qr_image).is_file():
+            qr_url = _site.url(f"{p['id']}/assets/{qr_image}")
+            qr_html = f"<div class='qr qr-image' style='margin:1rem 0'><img src='{qr_url}' alt='{esc(p.get('name', p['id']))} Device Owner provisioning QR code' loading='lazy'></div>"
+        elif segno:
+            compact_payload = json.dumps(payload_dict, separators=(",", ":"))
+            qr = segno.make(compact_payload, error="l")
             svg = qr.svg_inline(scale=6, border=2)
-            qr_svg_html = f"<div class='qr' style='margin:1rem 0'>{svg}</div>"
+            qr_html = f"<div class='qr' style='margin:1rem 0'>{svg}</div>"
 
         h.append(f"""
   <div class="qr-container">
@@ -630,8 +646,21 @@ def render_download(_site: Site, p: dict, versions: list[dict]) -> str:
     <p class="mut" style="font-size:0.9rem;max-width:600px;margin:0 0 0.5rem 0">
       <strong>Factory-Reset Enrollment:</strong> Power on factory-reset Android device. Tap the welcome screen 6 times to trigger QR scanner, then scan code below.
     </p>
-    {qr_svg_html}
-    <details style="width:100%;max-width:640px;margin-top:0.75rem;text-align:left"><summary style="cursor:pointer;font-weight:600;color:var(--acc);font-size:0.85rem">View Provisioning JSON Payload</summary><pre style="margin-top:0.5rem;font-size:0.75rem;white-space:pre-wrap;word-break:break-all">{esc(payload)}</pre></details>
+    {qr_html}
+    <details class="qr-details">
+      <summary>View Provisioning JSON Payload</summary>
+      <div class="code-block qr-code-block">
+        <div class="code-header">
+          <div class="code-header-dots">
+            <span class="code-header-dot dot-red"></span>
+            <span class="code-header-dot dot-yellow"></span>
+            <span class="code-header-dot dot-green"></span>
+          </div>
+          <span>provisioning.json</span>
+        </div>
+        <pre><code>{payload_html}</code></pre>
+      </div>
+    </details>
   </div>
 """)
 
@@ -777,8 +806,9 @@ def render_project(site: Site, p: dict, versions: list[dict], root: Path):
 """
 
     desc_content = md_to_html(p.get("description", ""))
-    for shot in screenshots:
-        desc_content = re.sub(rf"""<img\b[^>]*\bsrc=["']assets/{re.escape(shot)}["'][^>]*>\s*""", "", desc_content)
+    if p.get("dedupe_screenshots", True):
+        for shot in screenshots:
+            desc_content = re.sub(rf"""<img\b[^>]*\bsrc=["']assets/{re.escape(shot)}["'][^>]*>\s*""", "", desc_content)
     desc_section = f"""
 <section class="proj-section" id="details">
   {desc_content}
@@ -786,7 +816,7 @@ def render_project(site: Site, p: dict, versions: list[dict], root: Path):
 """
 
     if kind == "app":
-        extra_section = render_download(site, p, versions)
+        extra_section = render_download(site, p, versions, root=root)
     elif kind == "library":
         lib = p.get("library", {})
         jit = lib.get("jitpack", "")
