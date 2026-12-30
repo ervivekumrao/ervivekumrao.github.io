@@ -31,8 +31,15 @@
   "play_store_url": "https://play.google.com/store/apps/details?id=control.child.device",
   "device_owner": {
     "enabled": true,
-    "admin_component": "control.child.device/control.child.device.admin.AdminReceiver",
-    "qr_image": "qr_code_do_enrollment.png"
+    "admin_component": "control.child.device/.admin.AdminReceiver",
+    "qr_image": "qr_code_do_enrollment.png",
+    "provisioning_payload": {
+      "android.app.extra.PROVISIONING_DEVICE_ADMIN_COMPONENT_NAME": "control.child.device/.admin.AdminReceiver",
+      "android.app.extra.PROVISIONING_DEVICE_ADMIN_SIGNATURE_CHECKSUM": "eDjf9a0CXvneb7x0-Ev60EXUL5xXX48ZrPTAetQiyco",
+      "android.app.extra.PROVISIONING_LEAVE_ALL_SYSTEM_APPS_ENABLED": true,
+      "android.app.extra.PROVISIONING_MODE": "fully_managed_device",
+      "android.app.extra.PROVISIONING_DEVICE_ADMIN_PACKAGE_DOWNLOAD_LOCATION": "https://github.com/ervivekumrao/ChildSafe/releases/download/latest/ChildSafe-playstore.apk"
+    }
   },
   "screenshots": [
     "screenshots/Screenshot_20261230_144031.png",

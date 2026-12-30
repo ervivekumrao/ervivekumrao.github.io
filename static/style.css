@@ -1307,7 +1307,7 @@ section[id], div[id] {
 
 .qr {
   background: #ffffff;
-  padding: 14px;
+  padding: 8px;
   border-radius: 14px;
   display: inline-block;
   box-shadow: var(--card-shadow);
@@ -1320,13 +1320,14 @@ section[id], div[id] {
 }
 
 .qr svg {
-  max-width: 220px;
+  max-width: 320px;
+  width: 100%;
   height: auto;
   display: block;
 }
 
 .qr img {
-  max-width: 260px;
+  max-width: 360px;
   width: 100%;
   height: auto;
   display: block;
@@ -1383,6 +1384,7 @@ section[id], div[id] {
 
 .hl-json-key { color: #93c5fd; }
 .hl-json-str { color: #86efac; }
+.hl-json-bool { color: #fbbf24; }
 
 .install-card {
   background: var(--tag-bg);

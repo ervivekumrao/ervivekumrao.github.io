@@ -54,6 +54,8 @@ def json_ld(data: dict) -> str:
 def enrollment_payload(p: dict, m: dict) -> dict:
     """Generates the enterprise DPM provisioning payload for Android Device Owner enrollment."""
     do = p.get("device_owner", {})
+    if isinstance(do.get("provisioning_payload"), dict):
+        return do["provisioning_payload"]
     return {
         "android.app.extra.PROVISIONING_DEVICE_ADMIN_COMPONENT_NAME": do["admin_component"],
         "android.app.extra.PROVISIONING_DEVICE_ADMIN_PACKAGE_DOWNLOAD_LOCATION": m["url_latest"],
@@ -627,6 +629,11 @@ def render_download(_site: Site, p: dict, versions: list[dict], root: Optional[P
         payload_html = re.sub(
             r'(:\s*)(&quot;[^&]*?&quot;)',
             r'\1<span class="hl-json-str">\2</span>',
+            payload_html,
+        )
+        payload_html = re.sub(
+            r'(:\s*)(true|false|null)\b',
+            r'\1<span class="hl-json-bool">\2</span>',
             payload_html,
         )
         qr_html = ""
